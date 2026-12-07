@@ -8,26 +8,22 @@
   if (!bloc || !bouton || !ligne) return;
 
   var LIEN = 'https://tink.here/';
-  var ETATS = {
-    feuille: {
-      label: 'Partager le lien',
-      aide: 'Depuis un iPhone, AirDrop ouvre la page sur ton Mac.',
-      ok: 'Lien partagé. Ouvre-le sur ton Mac.',
-      echec: 'Le partage n’a pas marché. Sur ton Mac, tape tink.here.'
-    },
-    copie: {
-      label: 'Copier le lien',
-      aide: 'Colle-le dans un message ou une note, pour le retrouver sur ton Mac.',
-      ok: 'Lien copié. Colle-le dans un message ou une note, pour le retrouver sur ton Mac.',
-      echec: 'La copie n’a pas marché. Sur ton Mac, tape tink.here.'
-    }
-  };
-
+  var android = document.documentElement.classList.contains('cas-android');
   // Choix de l'état, dans l'ordre : feuille de partage, copie, rien.
   var mode = typeof navigator.share === 'function' ? 'feuille'
     : (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') ? 'copie' : null;
   if (!mode) return;
-  var E = ETATS[mode];
+  var E = mode === 'feuille' ? {
+    label: 'Partager le lien',
+    aide: android ? 'Envoie-toi le lien par message, pour l’ouvrir sur ton Mac.' : 'Depuis un iPhone, AirDrop ouvre la page sur ton Mac.',
+    ok: 'Lien partagé. Ouvre-le sur ton Mac.',
+    echec: 'Le partage n’a pas marché. Sur ton Mac, tape tink.here.'
+  } : {
+    label: 'Copier le lien',
+    aide: 'Colle-le dans un message ou une note, pour le retrouver sur ton Mac.',
+    ok: 'Lien copié. Colle-le dans un message ou une note, pour le retrouver sur ton Mac.',
+    echec: 'La copie n’a pas marché. Sur ton Mac, tape tink.here.'
+  };
   bouton.textContent = E.label;
   ligne.textContent = E.aide;
   bloc.hidden = false;

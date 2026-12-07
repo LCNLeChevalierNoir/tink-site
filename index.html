@@ -6,14 +6,24 @@
 <title>Tink, dictée pour Mac</title>
 <link rel="icon" href="tink-icon-small.svg" type="image/svg+xml">
 <script>document.documentElement.classList.remove('sans-js')</script>
+<script>
+/* Android : encart téléphone, même avec une souris (classe cas-android). Les autres ordinateurs, Windows et Linux
+   compris, voient le bouton (choix de l'utilisateur). Lu ici, en ligne, avant le premier affichage ; ni gardé ni envoyé. */
+(function (d, n) {
+  var s = (n.userAgentData && n.userAgentData.platform) || n.userAgent || '';
+  if (/Android/i.test(s)) d.classList.add('cas-android');
+})(document.documentElement, navigator);
+</script>
 <style>
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:#EBE9E2}
 a{color:#1B1A16}
 a:hover{color:#5E5C54}
-/* Écran tactile (téléphone, tablette) : l'encart « Tink s'installe sur un Mac » remplace le bouton. */
+/* Qui voit quoi : bouton (.sur-mac) ou encart téléphone (.sur-tactile).
+   Écran tactile ou cas-android : encart téléphone ; sinon le bouton. */
 @media (hover: none) and (pointer: coarse){.sur-mac{display:none !important}}
-@media not all and (hover: none) and (pointer: coarse){.sur-tactile{display:none !important}}
+@media not all and (hover: none) and (pointer: coarse){html:not(.cas-android) .sur-tactile{display:none !important}}
+html.cas-android .sur-mac{display:none !important}
 /* Sans JavaScript : l'état écrit dans la page ; le script retire la classe sans-js en démarrant. */
 .sans-js .avec-js{display:none !important}
 html:not(.sans-js) .sans-js-seulement{display:none !important}
@@ -63,7 +73,7 @@ html:not(.sans-js) .sans-js-seulement{display:none !important}
               </div>
             
           </div>
-        
+
         <p style="margin:18px 0 0; max-width:31em; font-size:14px; color:#5E5C54; text-wrap:pretty;">Pour Mac à puce Apple (M1 ou plus récent), sous macOS 13 Ventura ou plus récent. Pas pour les Mac Intel. <a class="e1" href="#config" style="color:#1B1A16; text-underline-offset:3px; white-space:nowrap;">Vérifier mon Mac</a></p>
       </div>
 
@@ -331,7 +341,7 @@ html:not(.sans-js) .sans-js-seulement{display:none !important}
           </div>
         </div>
         <div style="margin-top:16px; background:#FBF9F2; border-radius:12px; padding:6px 24px; overflow:hidden;">
-          <div style="display:flex; flex-wrap:wrap; gap:2px 16px; padding:14px 0; box-shadow:0 -1px 0 #DAD8CE;">
+          <div style="display:flex; flex-wrap:wrap; gap:2px 16px; padding:14px 0;">
             <div style="flex:0 0 104px; color:#6E6C63;">Mac</div>
             <div style="flex:1 1 240px; min-width:0; text-wrap:pretty;">À puce Apple : M1 ou plus récent. Pas les Mac Intel.</div>
           </div>
@@ -383,7 +393,7 @@ html:not(.sans-js) .sans-js-seulement{display:none !important}
                 <a class="e2 e3 e4 sur-mac" href="Tink.dmg" download="Tink.dmg" style="display:inline-flex; align-items:center; gap:10px; height:52px; padding:0 26px 0 22px; border-radius:26px; background:#1B1A16; color:#FBF9F2; font-size:16px; line-height:1; font-weight:500; text-decoration:none; transition:box-shadow .12s linear;"><svg viewBox="0 0 16 16" width="16" height="16" style="display:block; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round;"><path d="M8 2.5v8.5"></path><path d="M4.25 7.5L8 11.25l3.75-3.75"></path><path d="M3.5 13.75h9"></path></svg>Télécharger Tink</a>
 
                 <div class="sur-tactile" style="font-size:15px; text-wrap:pretty;">Cette étape se fait sur ton Mac.</div>
-              
+
             </div>
           </li>
           <li style="background:#FBF9F2; border-radius:12px; padding:24px; display:flex; flex-wrap:wrap; align-items:flex-start; gap:20px 40px;">
