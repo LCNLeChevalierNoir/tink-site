@@ -62,12 +62,12 @@ html:not(.sans-js) .sans-js-seulement{display:none !important}
       </div>
 
       <div style="flex:1 1 440px; min-width:0; display:flex; flex-direction:column; gap:16px;">
-        <div style="position:relative; min-height:430px; display:flex; flex-direction:column; background:#FBF9F2; border-radius:16px; overflow:hidden; font-size:16px; line-height:1.55;">
+        <div style="position:relative; min-height:440px; display:flex; flex-direction:column; background:#FBF9F2; border-radius:16px; overflow:hidden; font-size:16px; line-height:1.55;">
           <div style="padding:20px 28px 0;">
             <div style="display:flex; gap:12px; padding:9px 0; box-shadow:0 1px 0 #DAD8CE; font-size:14px;"><span style="flex:0 0 44px; color:#6E6C63;">À</span><span>Camille</span></div>
             <div style="display:flex; gap:12px; padding:9px 0; box-shadow:0 1px 0 #DAD8CE; font-size:14px;"><span style="flex:0 0 44px; color:#6E6C63;">Objet</span><span>Ce matin</span></div>
             <p style="margin:18px 0 10px;">Bonjour Camille,</p>
-            <p style="margin:0;"><span class="sans-js-seulement">Merci pour ce matin. Je t’envoie le compte rendu avant midi, avec les deux points qu’il reste à trancher.</span><span class="avec-js" id="demo-texte"></span><span id="demo-curseur" style="display:inline-block; width:1.5px; height:19px; margin-left:1px; vertical-align:-4px; background:#1B1A16;"></span></p>
+            <p style="margin:0;"><span class="sans-js-seulement">Merci pour ce matin. Je t’envoie le compte rendu avant midi, avec les deux points qu’il reste à trancher.</span><span class="avec-js" id="demo-texte"></span><span id="demo-mot" style="border-radius:2px; background:transparent;"></span><span id="demo-curseur-mot" style="display:none; width:1.5px; height:19px; margin:0 -.75px; vertical-align:-4px; background:#1B1A16;"></span><span id="demo-texte-b"></span><span id="demo-curseur" style="display:inline-block; width:1.5px; height:19px; margin-left:1px; vertical-align:-4px; background:#1B1A16;"></span></p>
           </div>
           <div style="flex:1 0 132px;"></div>
           <div aria-hidden="true" style="position:absolute; left:50%; bottom:8px; transform:translateX(-50%); display:flex; gap:8px; padding:8px; border-radius:16px; background:rgba(235,233,226,.9); box-shadow:inset 0 0 0 1px #DAD8CE;">
@@ -98,7 +98,7 @@ html:not(.sans-js) .sans-js-seulement{display:none !important}
               <svg viewBox="0 0 16 16" width="18" height="18" style="position:absolute; left:8px; bottom:8px; fill:none; stroke:currentColor; stroke-width:1.3;"><circle cx="8" cy="8" r="6.25"></circle><ellipse cx="8" cy="8" rx="2.6" ry="6.25"></ellipse><path d="M1.75 8h12.5"></path></svg>
             </button>
             <div style="flex:1; min-width:0; display:flex; flex-direction:column; gap:2px;">
-              <div role="status" id="demo-consigne" style="font-size:15px; line-height:1.4; text-wrap:pretty;">Tiens cette touche pour essayer, ou appuie deux fois.</div>
+              <div role="status" id="demo-consigne" aria-live="polite" style="min-height:42px; font-size:15px; line-height:1.4; text-wrap:pretty;">Tiens cette touche pour essayer, ou appuie deux fois.</div>
               <div style="font-size:13px; line-height:1.4; color:#5E5C54; text-wrap:pretty;">Voix simulée : cette page n’utilise pas ton micro. <button class="e1" type="button" id="demo-rejouer" style="padding:0; border:0; background:none; font:inherit; color:#1B1A16; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">Rejouer</button></div>
             </div>
           </div>
