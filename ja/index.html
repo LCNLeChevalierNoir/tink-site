@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="ja" class="sans-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tink：Mac用の音声入力</title>
+<meta name="description" content="地球儀キーを長押しして話し、離すだけ。カーソルのある場所に、話した言葉をTinkが入力します。声はMacの外に出ません。macOS 13以降、Appleシリコン搭載のMac用です。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tink">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:url" content="https://tink.here/ja/">
+<meta property="og:title" content="Tink：Mac用の音声入力">
+<meta property="og:description" content="地球儀キーを長押しして話し、離すだけ。カーソルのある場所に、話した言葉をTinkが入力します。声はMacの外に出ません。">
+<meta property="og:image" content="https://tink.here/tink-apercu.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tinkのアイコン：暗い正方形に、オレンジの点と4本のオレンジのバー。">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://tink.here/ja/">
+<link rel="alternate" hreflang="en" href="https://tink.here/">
+<link rel="alternate" hreflang="fr" href="https://tink.here/fr/">
+<link rel="alternate" hreflang="es" href="https://tink.here/es/">
+<link rel="alternate" hreflang="de" href="https://tink.here/de/">
+<link rel="alternate" hreflang="it" href="https://tink.here/it/">
+<link rel="alternate" hreflang="pt" href="https://tink.here/pt/">
+<link rel="alternate" hreflang="ja" href="https://tink.here/ja/">
+<link rel="alternate" hreflang="x-default" href="https://tink.here/">
+<link rel="icon" href="/tink-icon-small.svg" type="image/svg+xml">
+<script>document.documentElement.classList.remove('sans-js')</script>
+<script>
+/* Android: the phone panel, even with a mouse (class cas-android). Other computers, Windows and Linux included, see the button (the user's choice). Read here, inline, before the first paint; neither kept nor sent. */
+(function (d, n) {
+  var s = (n.userAgentData && n.userAgentData.platform) || n.userAgent || '';
+  if (/Android/i.test(s)) d.classList.add('cas-android');
+})(document.documentElement, navigator);
+</script>
+<style>
+html{-webkit-text-size-adjust:100%;scroll-padding-top:68px}
+body{margin:0;background:#EBE9E2}
+a{color:#1B1A16}
+a:hover{color:#5E5C54}
+/* En-tête (fiche : « En-tête », « Menu de langue », « Menu des onglets ») : menus <details>, onglets et libellés selon la largeur. */
+summary::-webkit-details-marker{display:none}
+summary:focus-visible,[data-tink-menu] a:focus-visible{outline:2px solid #1B1A16;outline-offset:-2px}
+details[open]>summary [data-tete="chevron"]{transform:rotate(180deg)}
+details[open]>summary [data-tete="ouvrir"],details:not([open])>summary [data-tete="fermer"]{display:none!important}
+@media (max-width:639px){[data-tete="large"]{display:none!important}
+}
+@media (min-width:640px){[data-tete="etroit"]{display:none!important}
+}
+@media (max-width:359px){[data-tete="mot"]{display:none!important}
+}
+@media (min-width:360px){[data-tete="signe"]{display:none!important}
+}
+/* Qui voit quoi : bouton (.sur-mac) ou encart téléphone (.sur-tactile).
+   Écran tactile ou cas-android : encart téléphone ; sinon le bouton. */
+@media (hover: none) and (pointer: coarse){.sur-mac{display:none !important}}
+@media not all and (hover: none) and (pointer: coarse){html:not(.cas-android) .sur-tactile{display:none !important}}
+html.cas-android .sur-mac{display:none !important}
+/* Sans JavaScript : l'état écrit dans la page ; le script retire la classe sans-js en démarrant. */
+.sans-js .avec-js{display:none !important}
+html:not(.sans-js) .sans-js-seulement{display:none !important}
+[hidden]{display:none !important}
+.e1:hover{color:#5E5C54 !important}
+.e2:hover{background:#EBE9E2 !important;color:#1B1A16 !important}
+.e3:hover{box-shadow:0 0 0 4px rgba(27,26,22,.14) !important;color:#FBF9F2 !important}
+.e4:focus-visible{outline:2px solid #1B1A16 !important;outline-offset:3px !important}
+.e5:active{transform:translateY(1px) !important}
+.e6::before{content:'' !important;position:absolute !important;left:0 !important;right:0 !important;top:-3px !important;bottom:-3px !important}
+.e7::before{content:'' !important;position:absolute !important;left:0 !important;right:0 !important;top:-4.5px !important;bottom:-4.5px !important}
+@media (prefers-reduced-motion: reduce){*{transition:none !important}}
+@supports not (text-spacing-trim:trim-start){.jq{margin-left:-.5em}}
+</style>
+</head>
+<body>
+<div style="padding-top:56px; font:400 16px/1.75 'Helvetica Neue',Helvetica,Arial,'Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif; line-break:strict; text-autospace:normal; word-break:auto-phrase; text-spacing-trim:trim-start; font-variant-numeric:tabular-nums; color:#1B1A16; -webkit-font-smoothing:antialiased;">
+  <div id="tink-textes" data-phrase-sep="" hidden
+    data-phrase-1="今朝はありがとうございました。まだ決めていない2つの点も添えて、お昼までにメモをお送りします。"
+    data-phrase-2="木曜日にお会いして、一緒に確認できますか？"
+    data-phrase-3="ご都合を教えてください。"
+    data-mot-faux=""
+    data-mot-juste=""
+    data-consigne-idle="このキーを長押しして試すか、2回押してください。"
+    data-consigne-auto="デモです。このキーを長押しすると、自分で試せます。"
+    data-consigne-arming="そのままキーを押し続けてください。"
+    data-consigne-hold="Tinkが聞いています。離すと入力します。"
+    data-consigne-latched="音声入力はオンのままです。1回押すと止まります。"
+    data-consigne-writing="Tinkが入力しています…"
+    data-consigne-pasted="入力完了。テキストはまとめて、カーソルの位置に入ります。"
+    data-consigne-tap="短く押しても何も入力されません。長押しするか、2回押してください。"
+    data-consigne-short="短すぎます。ひとつの文を話すあいだ、キーを押し続けてください。"
+    data-consigne-fix=""
+    data-consigne-learned=""
+    data-consigne-again=""
+    data-badge-arming="準備中…"
+    data-badge-listening="どうぞ"
+    data-badge-writing="入力中…"
+    data-badge-pasted="入力完了"
+    data-badge-silence="聞き取れず"
+    data-badge-learned="学習済み"
+    data-partage-titre="Tink：Mac用の音声入力"
+    data-partage-url="https://tink.here/ja/"
+    data-partager="リンクを共有"
+    data-partager-aide="iPhoneからなら、AirDropでこのページをMacに送れます。"
+    data-partager-aide-android="自分宛てにリンクを送って、Macで開いてください。"
+    data-partager-ok="リンクを共有しました。Macで開いてください。"
+    data-partager-echec="共有できませんでした。Macでtink.here/jaと入力してください。"
+    data-copier="リンクをコピー"
+    data-copier-aide="メッセージやメモにペーストしておくと、Macで見つけられます。"
+    data-copier-ok="リンクをコピーしました。メッセージやメモにペーストしておくと、Macで見つけられます。"
+    data-copier-echec="コピーできませんでした。Macでtink.here/jaと入力してください。"></div>
+
+  <header style="position:fixed; z-index:10; left:0; right:0; top:0; padding:0 clamp(20px,5vw,48px); background:#EBE9E2; box-shadow:0 1px 0 #C9C7BC;">
+    <div style="position:relative; max-width:1120px; margin:0 auto; height:56px; display:flex; align-items:center;">
+      <div style="flex:none; margin-right:auto; padding-right:8px; display:flex; align-items:center; gap:8px; font-size:19px; font-weight:500; letter-spacing:-.01em;">
+        <img src="/tink-icon-1024.svg" alt="" width="32" height="32" style="display:block; margin-left:-3px; clip-path:inset(3.125px round 10px);">
+        <span>Tink</span>
+      </div>
+      <nav data-tete="large" aria-label="このページの内容" style="flex:none; display:flex; gap:22px; margin-right:14px; font-size:15px;">
+        <a class="e1" href="#requirements" style="display:inline-flex; align-items:center; min-height:44px; color:#1B1A16; text-decoration:none;">動作環境</a>
+        <a class="e1" href="#install" style="display:inline-flex; align-items:center; min-height:44px; color:#1B1A16; text-decoration:none;">インストール</a>
+      </nav>
+      <nav aria-label="言語" style="flex:none;">
+        <details data-tink-menu="langue" name="tink-tete">
+          <summary class="e1" aria-label="言語：日本語" style="list-style:none; display:block; border-radius:8px; cursor:pointer; -webkit-user-select:none; user-select:none;">
+            <span style="display:flex; align-items:center; gap:5px; height:44px; padding:0 8px; font-size:13px; line-height:1; font-weight:500; letter-spacing:.06em;">
+              <span aria-hidden="true">JA</span>
+              <svg data-tete="chevron" viewBox="0 0 10 10" width="10" height="10" aria-hidden="true" style="display:block; flex:none; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round;"><path d="M2 3.75L5 6.75l3-3"></path></svg>
+            </span>
+          </summary>
+          <div style="position:absolute; right:0; top:calc(100% + 6px); box-sizing:border-box; min-width:192px; max-height:calc(100vh - 74px); max-height:calc(100dvh - 74px); overflow-y:auto; overscroll-behavior:contain; padding:6px; border-radius:12px; background:#FBF9F2; box-shadow:0 0 0 1px rgba(27,26,22,.16), 0 10px 28px rgba(27,26,22,.14); display:flex; flex-direction:column; font-size:15px; line-height:1.3;">
+            <a class="e2" href="/" lang="en" hreflang="en" style="display:flex; align-items:center; gap:10px; min-height:44px; padding:0 14px 0 12px; white-space:nowrap; border-radius:8px; color:#1B1A16; text-decoration:none;"><span aria-hidden="true" style="flex:none; width:16px;"></span><span>English</span></a>
+            <a class="e2" href="/fr/" lang="fr" hreflang="fr" style="display:flex; align-items:center; gap:10px; min-height:44px; padding:0 14px 0 12px; white-space:nowrap; border-radius:8px; color:#1B1A16; text-decoration:none;"><span aria-hidden="true" style="flex:none; width:16px;"></span><span>Français</span></a>
+            <a class="e2" href="/es/" lang="es" hreflang="es" style="display:flex; align-items:center; gap:10px; min-height:44px; padding:0 14px 0 12px; white-space:nowrap; border-radius:8px; color:#1B1A16; text-decoration:none;"><span aria-hidden="true" style="flex:none; width:16px;"></span><span>Español</span></a>
+            <a class="e2" href="/de/" lang="de" hreflang="de" style="display:flex; align-items:center; gap:10px; min-height:44px; padding:0 14px 0 12px; white-space:nowrap; border-radius:8px; color:#1B1A16; text-decoration:none;"><span aria-hidden="true" style="flex:none; width:16px;"></span><span>Deutsch</span></a>
+            <a class="e2" href="/it/" lang="it" hreflang="it" style="display:flex; align-items:center; gap:10px; min-height:44px; padding:0 14px 0 12px; white-space:nowrap; border-radius:8px; color:#1B1A16; text-decoration:none;"><span aria-hidden="true" style="flex:none; width:16px;"></span><span>Italiano</span></a>
+            <a class="e2" href="/pt/" lang="pt-BR" hreflang="pt" style="display:flex; align-items:center; gap:10px; min-height:44px; padding:0 14px 0 12px; white-space:nowrap; border-radius:8px; color:#1B1A16; text-decoration:none;"><span aria-hidden="true" style="flex:none; width:16px;"></span><span>Português (Brasil)</span></a>
+            <span lang="ja" aria-current="true" style="display:flex; align-items:center; gap:10px; min-height:44px; padding:0 14px 0 12px; white-space:nowrap; font-weight:500;"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" style="display:block; flex:none; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round;"><path d="M3.5 8.5l3 3 6-7"></path></svg><span>日本語</span></span>
+          </div>
+        </details>
+      </nav>
+      
+        <a class="e3 e4 e5 e6 sur-mac" href="/Tink.dmg" download="Tink.dmg" aria-label="Tinkをダウンロード" title="Tink.dmg · 10 MB未満" style="position:relative; flex:none; box-sizing:border-box; margin-left:8px; display:inline-flex; align-items:center; justify-content:center; height:38px; padding:0 16px; border-radius:19px; background:#1B1A16; color:#FBF9F2; font-size:14px; line-height:1; font-weight:500; text-decoration:none; white-space:nowrap; transition:box-shadow .12s linear;"><span data-tete="mot">ダウンロード</span><svg data-tete="signe" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" style="display:block; flex:none; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round;"><path d="M8 2.5v8.5"></path><path d="M4.25 7.5L8 11.25l3.75-3.75"></path><path d="M3.5 13.75h9"></path></svg></a>
+
+        <div data-tink-partage="tete" id="tete-partage" class="sur-tactile" hidden style="flex:none; margin-left:8px; display:flex;">
+          <button class="e4 e5 e7" type="button" id="tete-partage-bouton" style="position:relative; appearance:none; box-sizing:border-box; margin:0; display:inline-flex; align-items:center; justify-content:center; height:38px; padding:0 14px; border-radius:19px; border:1.5px solid #1B1A16; background:transparent; color:#1B1A16; font:inherit; font-size:14px; line-height:1; font-weight:500; white-space:nowrap; cursor:pointer;">
+            <span data-tete="mot" id="tete-partage-mot"></span>
+            <svg data-tete="signe" data-mode="feuille" hidden viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" style="display:block; flex:none; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round;"><path d="M8 9.75V2.5"></path><path d="M5 5.25L8 2.25l3 3"></path><path d="M3.5 8.25v4.25a1 1 0 0 0 1 1h7a1 1 0 0 0 1-1V8.25"></path></svg>
+            <svg data-tete="signe" data-mode="copie" hidden viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" style="display:block; flex:none; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round;"><rect x="5.75" y="5.75" width="8" height="8" rx="1.5"></rect><path d="M10.25 5.75V2.75a1 1 0 0 0-1-1h-6.5a1 1 0 0 0-1 1v6.5a1 1 0 0 0 1 1h3"></path></svg>
+          </button>
+          <div id="tete-annonce" role="status" style="position:absolute; right:0; top:calc(100% + 6px); max-width:min(320px,100%);">
+            <div id="tete-bulle" hidden style="box-sizing:border-box; padding:12px 16px; border-radius:12px; background:#FBF9F2; box-shadow:0 0 0 1px rgba(27,26,22,.16), 0 10px 28px rgba(27,26,22,.14); font-size:15px; line-height:1.4; text-wrap:pretty;"></div>
+          </div>
+        </div>
+      <nav data-tete="etroit" aria-label="このページの内容" style="flex:none; margin-right:-15px;">
+        <details data-tink-menu="page" name="tink-tete">
+          <summary class="e1" aria-label="メニュー" style="list-style:none; display:block; border-radius:8px; cursor:pointer; -webkit-user-select:none; user-select:none;">
+            <span style="display:flex; align-items:center; justify-content:center; width:44px; height:44px;">
+              <svg data-tete="ouvrir" viewBox="0 0 18 18" width="18" height="18" aria-hidden="true" style="display:block; flex:none; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round;"><path d="M2.5 5.5h13"></path><path d="M2.5 9h13"></path><path d="M2.5 12.5h13"></path></svg>
+              <svg data-tete="fermer" viewBox="0 0 18 18" width="18" height="18" aria-hidden="true" style="display:block; flex:none; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round;"><path d="M4.5 4.5l9 9"></path><path d="M13.5 4.5l-9 9"></path></svg>
+            </span>
+          </summary>
+          <div style="position:absolute; right:0; top:calc(100% + 6px); box-sizing:border-box; min-width:192px; max-height:calc(100vh - 74px); max-height:calc(100dvh - 74px); overflow-y:auto; overscroll-behavior:contain; padding:6px; border-radius:12px; background:#FBF9F2; box-shadow:0 0 0 1px rgba(27,26,22,.16), 0 10px 28px rgba(27,26,22,.14); display:flex; flex-direction:column; font-size:15px; line-height:1.3;">
+            <a class="e2" href="#requirements" style="display:flex; align-items:center; min-height:44px; padding:0 14px; border-radius:8px; color:#1B1A16; text-decoration:none;">動作環境</a>
+            <a class="e2" href="#install" style="display:flex; align-items:center; min-height:44px; padding:0 14px; border-radius:8px; color:#1B1A16; text-decoration:none;">インストール</a>
+          </div>
+        </details>
+      </nav>
+    </div>
+  </header>
+
+  <section style="padding:0 clamp(20px,5vw,48px);">
+    <div style="max-width:1120px; margin:0 auto; padding:clamp(24px,5vw,72px) 0 clamp(56px,8vw,112px); display:flex; flex-wrap:wrap; align-items:center; gap:48px 56px;">
+      <div style="flex:1 1 400px; min-width:0; display:flex; flex-direction:column; align-items:flex-start;">
+        <div style="font-size:11px; line-height:1.4; font-weight:500; letter-spacing:.14em; text-transform:none; color:#5E5C54; display:flex; align-items:center; gap:8px; white-space:nowrap;"><span aria-hidden="true" style="flex:none; width:10px; height:10px; box-sizing:border-box; border-radius:5px; border:2px solid #F4641D;"></span><span>Mac用の音声入力</span></div>
+        <h1 style="margin:18px 0 0; font-size:clamp(36px,5.2vw,68px); line-height:1.25; font-weight:500; letter-spacing:0; text-wrap:balance; word-break:auto-phrase;"><span style="display:inline-block;">話せば、</span><span style="display:inline-block;">Tinkが</span><span style="display:inline-block;">入力します。</span></h1>
+        <p style="margin:24px 0 0; max-width:29em; font-size:clamp(16px,1.5vw,18px); line-height:1.75; text-wrap:balance;"><svg viewBox="0 0 16 16" role="img" aria-label="地球儀" style="display:inline-block; width:.9em; height:.9em; vertical-align:-.1em; fill:none; stroke:currentColor; stroke-width:1.4;"><circle cx="8" cy="8" r="6.25"></circle><ellipse cx="8" cy="8" rx="2.6" ry="6.25"></ellipse><path d="M1.75 8h12.5"></path></svg>キー（またはfn）を長押しして話し、離します。どのアプリでも、カーソルの位置に入力されます。声はMacの外に出ません。</p>
+        
+          <div class="sur-mac" style="margin-top:32px; display:flex; flex-wrap:wrap; align-items:center; gap:12px 18px;">
+            <a class="e3 e4 e5" href="/Tink.dmg" download="Tink.dmg" style="display:inline-flex; align-items:center; gap:10px; height:52px; padding:0 26px 0 22px; border-radius:26px; background:#1B1A16; color:#FBF9F2; font-size:16px; line-height:1; font-weight:500; text-decoration:none; transition:box-shadow .12s linear;"><svg viewBox="0 0 16 16" width="16" height="16" style="display:block; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round;"><path d="M8 2.5v8.5"></path><path d="M4.25 7.5L8 11.25l3.75-3.75"></path><path d="M3.5 13.75h9"></path></svg>Tinkをダウンロード</a>
+            <span style="font-size:14px; line-height:1.65; color:#5E5C54;">Tink.dmg · 10 MB未満</span>
+          </div>
+
+          <div class="sur-tactile" style="margin-top:32px; align-self:stretch; box-sizing:border-box; background:#FBF9F2; border-radius:16px; padding:20px; display:flex; flex-direction:column; align-items:flex-start;">
+            <div style="text-wrap:pretty;">Tinkをインストールするには、Macでこのアドレスを開いてください：</div>
+            <div style="margin-top:6px; font-size:34px; line-height:1.1; font-weight:500; letter-spacing:-.03em; -webkit-user-select:all; user-select:all;">tink.here/ja</div>
+            
+              <div id="partage" hidden style="margin-top:18px; padding-top:16px; align-self:stretch; box-shadow:0 -1px 0 #DAD8CE; display:flex; flex-direction:column; align-items:flex-start; gap:10px;">
+                <button class="e4 e5" type="button" id="partage-bouton" style="appearance:none; margin:0; display:inline-flex; align-items:center; height:48px; padding:0 22px; border-radius:24px; border:1.5px solid #1B1A16; background:transparent; color:#1B1A16; font:inherit; font-size:16px; line-height:1; font-weight:500; cursor:pointer;"></button>
+                <div id="partage-texte" role="status" style="font-size:15px; line-height:1.65; color:#6E6C63; text-wrap:pretty;"></div>
+              </div>
+            
+          </div>
+        
+        <p style="margin:18px 0 0; max-width:31em; font-size:14px; line-height:1.65; color:#5E5C54; text-wrap:pretty;">Appleシリコン（M1以降）搭載、macOS 13 Ventura以降のMac用です。Intel搭載のMacでは使えません。<a class="e1" href="#requirements" style="color:#1B1A16; text-underline-offset:3px; white-space:nowrap;">自分のMacを確認</a></p>
+      </div>
+
+      <div style="flex:1 1 440px; min-width:0; display:flex; flex-direction:column; gap:16px;">
+        <div style="position:relative; min-height:440px; display:flex; flex-direction:column; background:#FBF9F2; border-radius:16px; overflow:hidden; font-size:16px; line-height:1.75;">
+          <div style="padding:20px 28px 0;">
+            <div style="display:flex; gap:12px; padding:9px 0; box-shadow:0 1px 0 #DAD8CE; font-size:14px;"><span style="flex:0 0 52px; color:#6E6C63;">宛先</span><span>佐藤 美咲</span></div>
+            <div style="display:flex; gap:12px; padding:9px 0; box-shadow:0 1px 0 #DAD8CE; font-size:14px;"><span style="flex:0 0 52px; color:#6E6C63;">件名</span><span>今朝の打ち合わせ</span></div>
+            <p style="margin:18px 0 10px;">佐藤さん</p>
+            <p style="margin:0;"><span class="sans-js-seulement">今朝はありがとうございました。まだ決めていない2つの点も添えて、お昼までにメモをお送りします。</span><span class="avec-js" id="demo-texte"></span><span id="demo-mot" style="border-radius:2px; background:transparent;"></span><span id="demo-curseur-mot" style="display:none; width:1.5px; height:19px; margin:0 -.75px; vertical-align:-4px; background:#1B1A16;"></span><span id="demo-texte-b"></span><span id="demo-curseur" style="display:inline-block; width:1.5px; height:19px; margin-left:1px; vertical-align:-4px; background:#1B1A16;"></span></p>
+          </div>
+          <div style="flex:1 0 132px;"></div>
+          <div aria-hidden="true" style="position:absolute; left:50%; bottom:8px; transform:translateX(-50%); display:flex; gap:8px; padding:8px; border-radius:16px; background:rgba(235,233,226,.9); box-shadow:inset 0 0 0 1px #DAD8CE;">
+            <div style="width:30px; height:30px; border-radius:8px; background:#C9C7BC;"></div>
+            <div style="width:30px; height:30px; border-radius:8px; background:#C9C7BC;"></div>
+            <div style="width:30px; height:30px; border-radius:8px; background:#C9C7BC;"></div>
+            <div style="width:30px; height:30px; border-radius:8px; background:#C9C7BC;"></div>
+            <div style="width:30px; height:30px; border-radius:8px; background:#C9C7BC;"></div>
+            <div style="width:30px; height:30px; border-radius:8px; background:#C9C7BC;"></div>
+            <div style="width:30px; height:30px; border-radius:8px; background:#C9C7BC;"></div>
+          </div>
+          <div id="demo-badge" aria-hidden="true" style="position:absolute; left:0; right:0; bottom:66px; height:40px; pointer-events:none;"></div>
+          
+            <div class="sans-js-seulement" aria-hidden="true" style="position:absolute; left:0; right:0; bottom:66px; display:flex; justify-content:center;">
+              <div style="display:flex; align-items:center; height:40px; padding:0 16px 0 12px; border-radius:20px; background:#1B1A16; box-shadow:inset 0 0 0 1px rgba(251,249,242,.14), 0 6px 24px rgba(27,26,22,.3); font-size:13px; line-height:1; font-weight:500; color:#FBF9F2; white-space:nowrap;">
+                <svg viewBox="0 0 16 16" width="16" height="16" style="display:block; flex:none; margin-right:8px;"><circle cx="8" cy="8" r="5.75" style="fill:#F4641D;"></circle></svg>
+                <span>どうぞ</span>
+                <span style="display:flex; align-items:center; gap:3px; height:20px; margin-left:10px;"><span style="width:2px; height:6px; border-radius:1px; background:#F4641D;"></span><span style="width:2px; height:11px; border-radius:1px; background:#F4641D;"></span><span style="width:2px; height:16px; border-radius:1px; background:#F4641D;"></span><span style="width:2px; height:20px; border-radius:1px; background:#F4641D;"></span><span style="width:2px; height:14px; border-radius:1px; background:#F4641D;"></span><span style="width:2px; height:18px; border-radius:1px; background:#F4641D;"></span><span style="width:2px; height:9px; border-radius:1px; background:#F4641D;"></span><span style="width:2px; height:12px; border-radius:1px; background:#F4641D;"></span><span style="width:2px; height:5px; border-radius:1px; background:#F4641D;"></span></span>
+                <span style="margin-left:10px; font-size:12px; font-weight:400; color:#B2B0A5;">0:04</span>
+              </div>
+            </div>
+          
+        </div>
+        
+          <div class="avec-js" style="display:flex; align-items:center; gap:16px;">
+            <button class="e4" id="demo-touche" aria-label="地球儀キー。長押しすると、音声入力を試せます。" style="flex:none; position:relative; width:56px; height:56px; padding:0; border:0; border-radius:10px; background:#1B1A16; color:#FBF9F2; cursor:pointer; touch-action:none; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; transform:none; box-shadow:0 0 0 0 rgba(244,100,29,0); transition:transform .08s linear, box-shadow .12s linear;">
+              <span style="position:absolute; right:8px; top:7px; font:400 11px/1 'Helvetica Neue',Helvetica,Arial,sans-serif;">fn</span>
+              <svg viewBox="0 0 16 16" width="18" height="18" style="position:absolute; left:8px; bottom:8px; fill:none; stroke:currentColor; stroke-width:1.3;"><circle cx="8" cy="8" r="6.25"></circle><ellipse cx="8" cy="8" rx="2.6" ry="6.25"></ellipse><path d="M1.75 8h12.5"></path></svg>
+            </button>
+            <div style="flex:1; min-width:0; display:flex; flex-direction:column; gap:2px;">
+              <div role="status" id="demo-consigne" aria-live="polite" style="min-height:42px; font-size:15px; line-height:1.65; text-wrap:pretty;">このキーを長押しして試すか、2回押してください。</div>
+              <div style="font-size:13px; line-height:1.65; color:#5E5C54; text-wrap:pretty;">声はシミュレーションです。このページはマイクを使いません。<button class="e1" type="button" id="demo-rejouer" style="padding:0; border:0; background:none; font:inherit; color:#1B1A16; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">もう一度</button></div>
+            </div>
+          </div>
+
+          <p class="sans-js-seulement" style="margin:0; font-size:14px; line-height:1.65; color:#5E5C54;">音声入力中、画面下に出るTinkのバッジ。</p>
+        
+      </div>
+    </div>
+  </section>
+
+  <section id="gestures" style="padding:0 clamp(20px,5vw,48px);">
+    <div style="max-width:1120px; margin:0 auto; padding:clamp(48px,7vw,96px) 0; border-top:1px solid #C9C7BC; display:flex; flex-wrap:wrap; gap:20px 32px;">
+      <div style="flex:0 0 200px; padding-top:10px; font-size:11px; line-height:1.4; font-weight:500; letter-spacing:.14em; text-transform:none; color:#5E5C54; align-self:flex-start; display:flex; align-items:center; gap:8px; white-space:nowrap;"><span aria-hidden="true" style="flex:none; width:10px; height:10px; box-sizing:border-box; border-radius:5px; border:2px solid #F4641D;"></span><span>ジェスチャ</span></div>
+      <div style="flex:1 1 560px; min-width:0;">
+        <h2 style="margin:0 0 clamp(24px,3.2vw,40px); font-size:clamp(24px,3vw,36px); line-height:1.35; font-weight:500; letter-spacing:0; text-wrap:balance; word-break:auto-phrase;"><span style="display:inline-block;">キーはひとつ、</span><span style="display:inline-block;">ジェスチャは</span><span style="display:inline-block;">ふたつ。</span></h2>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px;">
+          <div style="background:#FBF9F2; border-radius:12px; padding:22px 24px 24px; display:flex; flex-direction:column; gap:8px;">
+            <div aria-hidden="true" style="display:flex; align-items:center; gap:8px; height:12px; margin-bottom:14px;"><span style="width:72px; height:12px; border-radius:6px; background:#1B1A16;"></span></div>
+            <h3 style="margin:0; font-size:18px; line-height:1.5; font-weight:500; letter-spacing:0; word-break:auto-phrase;"><span style="display:inline-block;">キーを</span><span style="display:inline-block;">長押し</span></h3>
+            <p style="margin:0; font-size:15px; line-height:1.65; color:#6E6C63; text-wrap:pretty;">押しているあいだ、Tinkが聞き取ります。離すと入力されます。</p>
+          </div>
+          <div style="background:#FBF9F2; border-radius:12px; padding:22px 24px 24px; display:flex; flex-direction:column; gap:8px;">
+            <div aria-hidden="true" style="display:flex; align-items:center; gap:8px; height:12px; margin-bottom:14px;"><span style="width:12px; height:12px; border-radius:6px; background:#1B1A16;"></span><span style="width:12px; height:12px; border-radius:6px; background:#1B1A16;"></span></div>
+            <h3 style="margin:0; font-size:18px; line-height:1.5; font-weight:500; letter-spacing:0; word-break:auto-phrase;"><span style="display:inline-block;">2回押す</span></h3>
+            <p style="margin:0; font-size:15px; line-height:1.65; color:#6E6C63; text-wrap:pretty;">キーを押し続けなくても、音声入力はオンのままです。1回押すと止まります。</p>
+          </div>
+          <div style="background:#FBF9F2; border-radius:12px; padding:22px 24px 24px; display:flex; flex-direction:column; gap:8px;">
+            <div aria-hidden="true" style="display:flex; align-items:center; gap:8px; height:12px; margin-bottom:14px;"><span style="width:12px; height:12px; box-sizing:border-box; border-radius:6px; border:1.5px solid #1B1A16;"></span></div>
+            <h3 style="margin:0; font-size:18px; line-height:1.5; font-weight:500; letter-spacing:0; word-break:auto-phrase;"><span style="display:inline-block;">ほかは</span><span style="display:inline-block;">いつもどおり</span></h3>
+            <p style="margin:0; font-size:15px; line-height:1.65; color:#6E6C63; text-wrap:pretty;">短く押しても、何も入力されません。ほかのキーと一緒に押すと（fn + F1、fn + 矢印キー）、<svg viewBox="0 0 16 16" role="img" aria-label="地球儀" style="display:inline-block; width:.9em; height:.9em; vertical-align:-.1em; fill:none; stroke:currentColor; stroke-width:1.4;"><circle cx="8" cy="8" r="6.25"></circle><ellipse cx="8" cy="8" rx="2.6" ry="6.25"></ellipse><path d="M1.75 8h12.5"></path></svg>キーはいつもどおりに使えます。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="badge" style="padding:0 clamp(20px,5vw,48px);">
+    <div style="max-width:1120px; margin:0 auto; padding:clamp(48px,7vw,96px) 0; border-top:1px solid #C9C7BC; display:flex; flex-wrap:wrap; gap:20px 32px;">
+      <div style="flex:0 0 200px; padding-top:10px; font-size:11px; line-height:1.4; font-weight:500; letter-spacing:.14em; text-transform:none; color:#5E5C54; align-self:flex-start; display:flex; align-items:center; gap:8px; white-space:nowrap;"><span aria-hidden="true" style="flex:none; width:10px; height:10px; box-sizing:border-box; border-radius:5px; border:2px solid #F4641D;"></span><span>バッジ</span></div>
+      <div style="flex:1 1 560px; min-width:0;">
+        <h2 style="margin:0 0 clamp(24px,3.2vw,40px); font-size:clamp(24px,3vw,36px); line-height:1.35; font-weight:500; letter-spacing:0; text-wrap:balance; word-break:auto-phrase;"><span style="display:inline-block;">画面下のバッジが、</span><span style="display:inline-block;">話すタイミングを</span><span style="display:inline-block;">知らせます。</span></h2>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,max(220px,34%)),1fr)); gap:20px 16px;">
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div aria-hidden="true" style="height:96px; display:flex; align-items:center; justify-content:center; background:#FBF9F2; border-radius:12px;">
+              <div style="display:flex; align-items:center; height:40px; padding:0 16px 0 12px; border-radius:20px; background:#1B1A16; box-shadow:inset 0 0 0 1px rgba(251,249,242,.14); font-size:13px; line-height:1; font-weight:500; color:#B2B0A5; white-space:nowrap;">
+                <svg viewBox="0 0 16 16" width="16" height="16" style="display:block; flex:none; margin-right:8px; fill:none; stroke-width:1.5; stroke-linecap:round;"><circle cx="8" cy="8" r="5" style="stroke:rgba(251,249,242,.22);"></circle><circle cx="8" cy="8" r="5" transform="rotate(-90 8 8)" style="stroke:#B2B0A5; stroke-dasharray:31.42; stroke-dashoffset:4.71;"></circle></svg>
+                <span>準備中…</span>
+              </div>
+            </div>
+            <div>
+              <div class="jq" style="font-weight:500;">「準備中…」</div>
+              <div style="font-size:15px; line-height:1.65; color:#5E5C54; text-wrap:pretty;">マイクを準備しています。</div>
+            </div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div aria-hidden="true" style="height:96px; display:flex; align-items:center; justify-content:center; background:#FBF9F2; border-radius:12px;">
+              <div style="display:flex; align-items:center; height:40px; padding:0 16px 0 12px; border-radius:20px; background:#1B1A16; box-shadow:inset 0 0 0 1px rgba(251,249,242,.14); font-size:13px; line-height:1; font-weight:500; color:#FBF9F2; white-space:nowrap;">
+                <svg viewBox="0 0 16 16" width="16" height="16" style="display:block; flex:none; margin-right:8px;"><circle cx="8" cy="8" r="5.75" style="fill:#F4641D;"></circle></svg>
+                <span>どうぞ</span>
+                <span style="display:flex; align-items:center; gap:3px; height:20px; margin-left:10px;"><span style="width:2px; height:6px; border-radius:1px; background:#F4641D;"></span><span style="width:2px; height:11px; border-radius:1px; background:#F4641D;"></span><span style="width:2px; height:16px; border-radius:1px; background:#F4641D;"></span><span style="width:2px; height:20px; border-radius:1px; background:#F4641D;"></span><span style="width:2px; height:14px; border-radius:1px; background:#F4641D;"></span><span style="width:2px; height:18px; border-radius:1px; background:#F4641D;"></span><span style="width:2px; height:9px; border-radius:1px; background:#F4641D;"></span><span style="width:2px; height:12px; border-radius:1px; background:#F4641D;"></span><span style="width:2px; height:5px; border-radius:1px; background:#F4641D;"></span></span>
+                <span style="margin-left:10px; font-size:12px; font-weight:400; color:#B2B0A5;">0:04</span>
+              </div>
+            </div>
+            <div>
+              <div class="jq" style="font-weight:500;">「どうぞ」</div>
+              <div style="font-size:15px; line-height:1.65; color:#5E5C54; text-wrap:pretty;">小さな「tink」の音が、話す合図です。</div>
+            </div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div aria-hidden="true" style="height:96px; display:flex; align-items:center; justify-content:center; background:#FBF9F2; border-radius:12px;">
+              <div style="display:flex; align-items:center; height:40px; padding:0 16px 0 12px; border-radius:20px; background:#1B1A16; box-shadow:inset 0 0 0 1px rgba(251,249,242,.14); font-size:13px; line-height:1; font-weight:500; color:#B2B0A5; white-space:nowrap;">
+                <svg viewBox="0 0 16 16" width="16" height="16" style="display:block; flex:none; margin-right:8px; fill:none; stroke-width:1.5;"><circle cx="8" cy="8" r="5" style="stroke:#8D8B81;"></circle></svg>
+                <span>入力中…</span>
+                <span style="display:flex; align-items:center; gap:3px; height:20px; margin-left:10px;"><span style="width:2px; height:2px; border-radius:1px; background:#B2B0A5; opacity:.3;"></span><span style="width:2px; height:2px; border-radius:1px; background:#B2B0A5; opacity:.3;"></span><span style="width:2px; height:2px; border-radius:1px; background:#B2B0A5; opacity:.6;"></span><span style="width:3px; height:3px; border-radius:2px; background:#B2B0A5;"></span><span style="width:2px; height:2px; border-radius:1px; background:#B2B0A5; opacity:.6;"></span><span style="width:2px; height:2px; border-radius:1px; background:#B2B0A5; opacity:.3;"></span><span style="width:2px; height:2px; border-radius:1px; background:#B2B0A5; opacity:.3;"></span><span style="width:2px; height:2px; border-radius:1px; background:#B2B0A5; opacity:.3;"></span><span style="width:2px; height:2px; border-radius:1px; background:#B2B0A5; opacity:.3;"></span></span>
+              </div>
+            </div>
+            <div>
+              <div class="jq" style="font-weight:500;">「入力中…」</div>
+              <div style="font-size:15px; line-height:1.65; color:#5E5C54; text-wrap:pretty;">10秒の発話につき、約1秒。</div>
+            </div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div aria-hidden="true" style="height:96px; display:flex; align-items:center; justify-content:center; background:#FBF9F2; border-radius:12px;">
+              <div style="display:flex; align-items:center; height:40px; padding:0 16px 0 12px; border-radius:20px; background:#1B1A16; box-shadow:inset 0 0 0 1px rgba(251,249,242,.14); font-size:13px; line-height:1; font-weight:500; color:#FBF9F2; white-space:nowrap;">
+                <svg viewBox="0 0 16 16" width="16" height="16" style="display:block; flex:none; margin-right:8px; fill:none; stroke:#FBF9F2; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round;"><path d="M3.5 8.5l3 3 6-7"></path></svg>
+                <span>入力完了</span>
+              </div>
+            </div>
+            <div>
+              <div class="jq" style="font-weight:500;">「入力完了」</div>
+              <div style="font-size:15px; line-height:1.65; color:#5E5C54; text-wrap:pretty;">テキストはまとめて、カーソルの位置に入ります。</div>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:clamp(28px,4vw,48px); display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px 32px;">
+          <div style="padding-top:16px; border-top:1px solid #C9C7BC;">
+            <div style="font-weight:500;">Macが静かになります</div>
+            <div style="font-size:15px; line-height:1.65; color:#5E5C54; text-wrap:pretty;">音声入力中、TinkはMacを消音し、音楽やビデオを一時停止します。終わると元に戻ります。</div>
+          </div>
+          <div style="padding-top:16px; border-top:1px solid #C9C7BC;">
+            <div style="font-weight:500;">会議中も、マイクはオンのまま</div>
+            <div style="font-size:15px; line-height:1.65; color:#5E5C54; text-wrap:pretty;">Tinkは会議のマイクを消音しません。音声入力の声はほかの参加者に聞こえます。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="dictionary" style="padding:0 clamp(20px,5vw,48px);">
+    <div style="max-width:1120px; margin:0 auto; padding:clamp(48px,7vw,96px) 0; border-top:1px solid #C9C7BC; display:flex; flex-wrap:wrap; gap:20px 32px;">
+      <div style="flex:0 0 200px; padding-top:10px; font-size:11px; line-height:1.4; font-weight:500; letter-spacing:.14em; text-transform:none; color:#5E5C54; align-self:flex-start; display:flex; align-items:center; gap:8px; white-space:nowrap;"><span aria-hidden="true" style="flex:none; width:10px; height:10px; box-sizing:border-box; border-radius:5px; border:2px solid #F4641D;"></span><span>辞書</span></div>
+      <div style="flex:1 1 560px; min-width:0;">
+        <h2 style="margin:0 0 16px; font-size:clamp(24px,3vw,36px); line-height:1.35; font-weight:500; letter-spacing:0; text-wrap:balance; word-break:auto-phrase;"><span style="display:inline-block;">あなたの言葉を</span><span style="display:inline-block;">教えましょう。</span></h2>
+        <p style="margin:0 0 clamp(24px,3.2vw,40px); max-width:34em; text-wrap:balance;">名前、ブランド名、外国語。辞書に追加すれば、Tinkが正しく書きます。何度も間違える語は、置き換えで毎回直せます。</p>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; align-items:stretch;">
+          <div style="background:#FBF9F2; border-radius:12px; padding:20px 20px 18px;">
+            <div style="font-size:11px; line-height:1.4; font-weight:500; letter-spacing:.14em; text-transform:none; color:#6E6C63;">認識させる単語</div>
+            <div style="margin-top:14px; display:flex; flex-wrap:wrap; gap:6px; font-size:14px; line-height:1;">
+              <span style="display:flex; align-items:center; height:30px; padding:0 12px; border-radius:15px; border:1px solid #C9C7BC;">ブリューム工房</span>
+              <span style="display:flex; align-items:center; height:30px; padding:0 12px; border-radius:15px; border:1px solid #C9C7BC;">Orvane</span>
+              <span style="display:flex; align-items:center; height:30px; padding:0 12px; border-radius:15px; border:1px solid #C9C7BC;">Saoirse</span>
+              <span style="display:flex; align-items:center; height:30px; padding:0 12px; border-radius:15px; border:1px solid #C9C7BC;">mise en place</span>
+              <span style="display:flex; align-items:center; height:30px; padding:0 12px; border-radius:15px; border:1px solid #C9C7BC;">Wexcombe</span>
+            </div>
+          </div>
+          <div style="background:#FBF9F2; border-radius:12px; padding:20px 20px 8px; overflow:hidden;">
+            <div style="display:grid; grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr); gap:10px; padding-bottom:12px; font-size:11px; line-height:1.4; font-weight:500; letter-spacing:.14em; text-transform:none; color:#6E6C63;"><div>Tinkが書いた語</div><div></div><div>置き換え後</div></div>
+            <div style="display:grid; grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr); gap:10px; align-items:center; padding:11px 0; box-shadow:0 -1px 0 #DAD8CE; font-size:14px; line-height:1.65; overflow-wrap:anywhere;"><div>tinck</div><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" style="display:block; fill:none; stroke:#9C9A8F; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round;"><path d="M3 8h10"></path><path d="M9.5 4.5L13 8l-3.5 3.5"></path></svg><div>Tink</div></div>
+            <div style="display:grid; grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr); gap:10px; align-items:center; padding:11px 0; box-shadow:0 -1px 0 #DAD8CE; font-size:14px; line-height:1.65; overflow-wrap:anywhere;"><div>orvain</div><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" style="display:block; fill:none; stroke:#9C9A8F; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round;"><path d="M3 8h10"></path><path d="M9.5 4.5L13 8l-3.5 3.5"></path></svg><div>Orvane</div></div>
+            <div style="display:grid; grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr); gap:10px; align-items:center; padding:11px 0; box-shadow:0 -1px 0 #DAD8CE; font-size:14px; line-height:1.65; overflow-wrap:anywhere;"><div>メールアドレス</div><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" style="display:block; fill:none; stroke:#9C9A8F; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round;"><path d="M3 8h10"></path><path d="M9.5 4.5L13 8l-3.5 3.5"></path></svg><div>yamada.taro@<wbr>example.jp</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="privacy" style="background:#1B1A16; color:#FBF9F2; padding:0 clamp(20px,5vw,48px);">
+    <div style="max-width:1120px; margin:0 auto; padding:clamp(56px,8vw,112px) 0; display:flex; flex-wrap:wrap; gap:20px 32px;">
+      <div style="flex:0 0 200px; padding-top:14px; font-size:11px; line-height:1.4; font-weight:500; letter-spacing:.14em; text-transform:none; color:#B2B0A5; align-self:flex-start; display:flex; align-items:center; gap:8px; white-space:nowrap;"><span aria-hidden="true" style="flex:none; width:10px; height:10px; box-sizing:border-box; border-radius:5px; border:2px solid #F4641D;"></span><span>プライバシー</span></div>
+      <div style="flex:1 1 560px; min-width:0;">
+        <h2 style="margin:0 0 clamp(32px,4.4vw,56px); font-size:clamp(28px,4.1vw,52px); line-height:1.3; font-weight:500; letter-spacing:0; text-wrap:balance; word-break:auto-phrase;"><span style="display:inline-block;">声は、</span><span style="display:inline-block;">Macの外に</span><span style="display:inline-block;">出ません。</span></h2>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr)); gap:24px 32px;">
+          <div style="padding-top:16px; border-top:1px solid rgba(251,249,242,.22);">
+            <div style="font-weight:500;">Macの中で処理</div>
+            <div style="font-size:15px; line-height:1.65; color:#B2B0A5; text-wrap:pretty;">Tinkは、声をMacの中で文字にします。</div>
+          </div>
+          <div style="padding-top:16px; border-top:1px solid rgba(251,249,242,.22);">
+            <div style="font-weight:500;">送信も保存もしません</div>
+            <div style="font-size:15px; line-height:1.65; color:#B2B0A5; text-wrap:pretty;">声がインターネットに送られることも、ディスクに保存されることもありません。</div>
+          </div>
+          <div style="padding-top:16px; border-top:1px solid rgba(251,249,242,.22);">
+            <div style="font-weight:500;">Tinkが読み返すもの</div>
+            <div style="font-size:15px; line-height:1.65; color:#B2B0A5; text-wrap:pretty;">ペーストした直後、Tinkはそのテキストフィールドを読み返します。英語のように語をスペースで区切る言語で、手で直した語を覚えるためです（日本語の文章からは何も覚えません）。Macの中で、macOSのアクセシビリティを通じて、テキストがフィールドからなくなるまで（最大2分）行います。そのテキストは保存も送信もせず、ログにも書きません。パスワードのフィールドは決して読みません。辞書の「修正から学習」でオフにできます。</div>
+          </div>
+          <div style="padding-top:16px; border-top:1px solid rgba(251,249,242,.22);">
+            <div style="font-weight:500;">インターネットを使うもの</div>
+            <div style="font-size:15px; line-height:1.65; color:#B2B0A5; text-wrap:pretty;">ひとつだけです。Tinkを最初に開いたときにダウンロードする音声モデル。接続が切れても、中断したところから再開します。Macから外に出るものはありません。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="requirements" style="padding:0 clamp(20px,5vw,48px);">
+    <div style="max-width:1120px; margin:0 auto; padding:clamp(48px,7vw,96px) 0; display:flex; flex-wrap:wrap; gap:20px 32px;">
+      <div style="flex:0 0 200px; padding-top:10px; font-size:11px; line-height:1.4; font-weight:500; letter-spacing:.14em; text-transform:none; color:#5E5C54; align-self:flex-start; display:flex; align-items:center; gap:8px; white-space:nowrap;"><span aria-hidden="true" style="flex:none; width:10px; height:10px; box-sizing:border-box; border-radius:5px; border:2px solid #F4641D;"></span><span>動作環境</span></div>
+      <div style="flex:1 1 560px; min-width:0;">
+        <h2 style="margin:0 0 clamp(24px,3.2vw,40px); font-size:clamp(24px,3vw,36px); line-height:1.35; font-weight:500; letter-spacing:0; text-wrap:balance; word-break:auto-phrase;"><span style="display:inline-block;">お使いのMacで</span><span style="display:inline-block;">動きますか？</span></h2>
+        <div style="background:#FBF9F2; border-radius:12px; padding:22px 24px; display:flex; flex-wrap:wrap; gap:16px 40px;">
+          <div style="flex:1 1 240px; min-width:0;">
+            <div style="font-weight:500;">確かめ方</div>
+            <div style="font-size:15px; line-height:1.65; color:#6E6C63; text-wrap:pretty;">画面左上のアップルメニューから「このMacについて」を開きます。同じウインドウに、メモリとmacOSのバージョンも表示されます。</div>
+          </div>
+          <div style="flex:1 1 280px; min-width:0; display:flex; flex-direction:column; gap:10px; font-size:15px;">
+            <div style="display:flex; gap:10px;"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" style="flex:none; margin-top:3px; display:block; fill:none; stroke:#1B1A16; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round;"><path d="M3.5 8.5l3 3 6-7"></path></svg><span style="text-wrap:pretty;">「チップ」に「Apple M1」（またはM2、M3…）と表示されていれば、使えます。</span></div>
+            <div style="display:flex; gap:10px;"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" style="flex:none; margin-top:3px; display:block; fill:none; stroke:#1B1A16; stroke-width:1.5; stroke-linecap:round;"><path d="M4.5 4.5l7 7"></path><path d="M11.5 4.5l-7 7"></path></svg><span style="text-wrap:pretty;">「プロセッサ」に「Intel」と表示されている場合、Tinkは動きません。</span></div>
+          </div>
+        </div>
+        <div style="margin-top:16px; background:#FBF9F2; border-radius:12px; padding:6px 24px; overflow:hidden;">
+          <div style="display:flex; flex-wrap:wrap; gap:2px 16px; padding:14px 0;">
+            <div style="flex:0 0 104px; color:#6E6C63;">Mac</div>
+            <div style="flex:1 1 240px; min-width:0; text-wrap:pretty;">Appleシリコン：M1以降。Intel搭載のMacは対象外です。</div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:2px 16px; padding:14px 0; box-shadow:0 -1px 0 #DAD8CE;">
+            <div style="flex:0 0 104px; color:#6E6C63;">macOS</div>
+            <div style="flex:1 1 240px; min-width:0; text-wrap:pretty;">13 Ventura以降。</div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:2px 16px; padding:14px 0; box-shadow:0 -1px 0 #DAD8CE;">
+            <div style="flex:0 0 104px; color:#6E6C63;">キーボード</div>
+            <div style="flex:1 1 240px; min-width:0; text-wrap:pretty;"><svg viewBox="0 0 16 16" role="img" aria-label="地球儀" style="display:inline-block; width:.9em; height:.9em; vertical-align:-.1em; fill:none; stroke:currentColor; stroke-width:1.4;"><circle cx="8" cy="8" r="6.25"></circle><ellipse cx="8" cy="8" rx="2.6" ry="6.25"></ellipse><path d="M1.75 8h12.5"></path></svg>キーまたはfnキーがあること。</div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:2px 16px; padding:14px 0; box-shadow:0 -1px 0 #DAD8CE;">
+            <div style="flex:0 0 104px; color:#6E6C63;">ストレージ</div>
+            <div style="flex:1 1 240px; min-width:0; text-wrap:pretty;">メモリが16 GB以上のMacでは、音声モデルに3.1 GB。それ以外のMacでは1.6 GBで、速いかわりに精度がわずかに下がるモデルです。</div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:2px 16px; padding:14px 0; box-shadow:0 -1px 0 #DAD8CE;">
+            <div style="flex:0 0 104px; color:#6E6C63;">メモリ</div>
+            <div style="flex:1 1 240px; min-width:0; text-wrap:pretty;">大きいモデルは、使っているあいだ約3.5 GBを使います。音声入力がないまま5分たつと解放されます。</div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:2px 16px; padding:14px 0; box-shadow:0 -1px 0 #DAD8CE;">
+            <div style="flex:0 0 104px; color:#6E6C63;">ネット接続</div>
+            <div style="flex:1 1 240px; min-width:0; text-wrap:pretty;">Tinkを最初に開いたとき、音声モデルのダウンロードに使います。iPhoneのインターネット共有や省データモードではなく、通常の接続を待ちます。接続が切れても、中断したところから再開します。それ以外にインターネットは使いません。</div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:2px 16px; padding:14px 0; box-shadow:0 -1px 0 #DAD8CE;">
+            <div style="flex:0 0 104px; color:#6E6C63;">言語</div>
+            <div style="flex:1 1 240px; min-width:0; text-wrap:pretty;">Tinkのウインドウとバッジは、Macの言語が音声入力の対応する7つの言語（英語、フランス語、スペイン語、ドイツ語、イタリア語、ブラジル・ポルトガル語、日本語）のどれかならその言語で、そうでなければ英語で表示されます。音声入力の言語は、Macの言語と地域の言語の中からTinkが推測します。ほかの言語を使うには、システム設定 › 一般 › <span style="white-space:nowrap;">言語と地域</span>で追加してください。音声入力は、合成音声でしかテストしていません。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="install" style="padding:0 clamp(20px,5vw,48px);">
+    <div style="max-width:1120px; margin:0 auto; padding:clamp(48px,7vw,96px) 0; border-top:1px solid #C9C7BC; display:flex; flex-wrap:wrap; gap:20px 32px;">
+      <div style="flex:0 0 200px; padding-top:10px; font-size:11px; line-height:1.4; font-weight:500; letter-spacing:.14em; text-transform:none; color:#5E5C54; align-self:flex-start; display:flex; align-items:center; gap:8px; white-space:nowrap;"><span aria-hidden="true" style="flex:none; width:10px; height:10px; box-sizing:border-box; border-radius:5px; border:2px solid #F4641D;"></span><span>インストール</span></div>
+      <div style="flex:1 1 560px; min-width:0;">
+        <h2 style="margin:0 0 clamp(24px,3.2vw,40px); font-size:clamp(24px,3vw,36px); line-height:1.35; font-weight:500; letter-spacing:0; text-wrap:balance; word-break:auto-phrase;"><span style="display:inline-block;">ダウンロードして、</span><span style="display:inline-block;">ドラッグして、</span><span style="display:inline-block;">開く。</span></h2>
+        <ol style="list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:16px;">
+          <li style="background:#FBF9F2; border-radius:12px; padding:24px; display:flex; flex-wrap:wrap; align-items:flex-start; gap:20px 40px;">
+            <div style="flex:1 1 300px; min-width:0; display:flex; gap:16px;">
+              <div aria-hidden="true" style="flex:none; width:28px; height:28px; box-sizing:border-box; border-radius:14px; border:1.5px solid #1B1A16; display:flex; align-items:center; justify-content:center; font-size:14px; line-height:1; font-weight:500;">1</div>
+              <div style="min-width:0;">
+                <h3 style="margin:0 0 6px; font-size:18px; line-height:1.5; font-weight:500; letter-spacing:0; word-break:auto-phrase;"><span style="display:inline-block;">Tink.dmgを</span><span style="display:inline-block;">ダウンロード</span></h3>
+                <p style="margin:0; font-size:15px; line-height:1.65; color:#6E6C63; text-wrap:pretty;">10 MB未満のディスクイメージです。署名済みで、公開前にAppleの確認（公証）を受けているので、macOSに開くのを止められることはありません。</p>
+              </div>
+            </div>
+            <div style="flex:1 1 280px; min-width:0;">
+              
+                <a class="e3 e4 e5 sur-mac" href="/Tink.dmg" download="Tink.dmg" style="display:inline-flex; align-items:center; gap:10px; height:52px; padding:0 26px 0 22px; border-radius:26px; background:#1B1A16; color:#FBF9F2; font-size:16px; line-height:1; font-weight:500; text-decoration:none; transition:box-shadow .12s linear;"><svg viewBox="0 0 16 16" width="16" height="16" style="display:block; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round;"><path d="M8 2.5v8.5"></path><path d="M4.25 7.5L8 11.25l3.75-3.75"></path><path d="M3.5 13.75h9"></path></svg>Tinkをダウンロード</a>
+
+                <div class="sur-tactile" style="font-size:15px; line-height:1.65; text-wrap:pretty;">この手順はMacで行います。</div>
+              
+            </div>
+          </li>
+          <li style="background:#FBF9F2; border-radius:12px; padding:24px; display:flex; flex-wrap:wrap; align-items:flex-start; gap:20px 40px;">
+            <div style="flex:1 1 280px; min-width:0; display:flex; gap:16px;">
+              <div aria-hidden="true" style="flex:none; width:28px; height:28px; box-sizing:border-box; border-radius:14px; border:1.5px solid #1B1A16; display:flex; align-items:center; justify-content:center; font-size:14px; line-height:1; font-weight:500;">2</div>
+              <div style="min-width:0;">
+                <h3 style="margin:0 0 6px; font-size:18px; line-height:1.5; font-weight:500; letter-spacing:0; word-break:auto-phrase;"><span style="display:inline-block;">Tinkを</span><span style="display:inline-block;">「Applications」へ</span></h3>
+                <p style="margin:0; font-size:15px; line-height:1.65; color:#6E6C63; text-wrap:pretty;">Tink.dmgをダブルクリックすると、Tinkと「Applications」フォルダが並んだウインドウが開きます。Tinkを「Applications」フォルダにドラッグしてください。このウインドウからTinkを開いた場合は、Tinkが自分を「アプリケーション」にコピーするよう提案します。</p>
+              </div>
+            </div>
+            <div style="flex:2 1 360px; min-width:0;">
+              <svg viewBox="0 0 680 452" role="img" aria-label="ディスクイメージのウインドウ：左にTink、矢印、右に「Applications」フォルダ。" style="display:block; width:100%; max-width:520px; height:auto; border-radius:10px; overflow:hidden; box-shadow:0 0 0 1px rgba(27,26,22,.16), 0 10px 28px rgba(27,26,22,.14);">
+                <rect x="0" y="0" width="680" height="28" style="fill:#DAD8CE;"></rect>
+                <circle cx="16" cy="14" r="5.25" style="fill:none; stroke:#8D8B81; stroke-width:1.5;"></circle>
+                <circle cx="36" cy="14" r="5.25" style="fill:none; stroke:#8D8B81; stroke-width:1.5;"></circle>
+                <circle cx="56" cy="14" r="5.25" style="fill:none; stroke:#8D8B81; stroke-width:1.5;"></circle>
+                <text x="84" y="19" style="font-size:14px; font-weight:500; fill:#1B1A16;">Tink</text>
+                <image href="/tink-dmg-v3-fond-2x.png" x="0" y="28" width="680" height="424"></image>
+                <image href="/tink-icon-1024.svg" x="80" y="140" width="160" height="160"></image>
+                <path d="M466 164h36a8 8 0 0 1 6.2 3l5.6 7H574a10 10 0 0 1 10 10v16H456v-26a10 10 0 0 1 10-10z" style="fill:#9C9A8F;"></path>
+                <rect x="456" y="184" width="128" height="92" rx="10" style="fill:#B2B0A5;"></rect>
+                <text x="160" y="325" style="text-anchor:middle; font-size:15px; fill:#1B1A16;">Tink</text>
+                <text x="520" y="325" style="text-anchor:middle; font-size:15px; fill:#1B1A16;">Applications</text>
+              </svg>
+            </div>
+          </li>
+          <li style="background:#FBF9F2; border-radius:12px; padding:24px; display:flex; flex-wrap:wrap; align-items:flex-start; gap:20px 40px;">
+            <div style="flex:1 1 300px; min-width:0; display:flex; gap:16px;">
+              <div aria-hidden="true" style="flex:none; width:28px; height:28px; box-sizing:border-box; border-radius:14px; border:1.5px solid #1B1A16; display:flex; align-items:center; justify-content:center; font-size:14px; line-height:1; font-weight:500;">3</div>
+              <div style="min-width:0;">
+                <h3 style="margin:0 0 6px; font-size:18px; line-height:1.5; font-weight:500; letter-spacing:0; word-break:auto-phrase;"><span style="display:inline-block;">Tinkを</span><span style="display:inline-block;">開く</span></h3>
+                <p style="margin:0; font-size:15px; line-height:1.65; color:#6E6C63; text-wrap:pretty;">初めて開くとき、macOSが確認を求めます。そのあとはTinkのようこそウインドウが案内します。Tinkが音声モデルをダウンロードするあいだに、macOSが2つの許可を求めます。最後にジェスチャを試します。</p>
+              </div>
+            </div>
+            <div style="flex:1 1 280px; min-width:0; font-size:15px; line-height:1.65;">
+              <div style="display:flex; flex-wrap:wrap; gap:2px 16px; padding:0 0 12px;">
+                <div style="flex:0 0 128px; color:#6E6C63;">確認</div>
+                <div style="flex:1 1 160px; min-width:0; text-wrap:pretty;">インターネットからダウンロードしたアプリであることが表示され、開くかどうかを確認されます。「開く」をクリックしてください。ダウンロードしたアプリを初めて開くときは、いつもこの確認があります。</div>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:2px 16px; padding:12px 0; box-shadow:0 -1px 0 #DAD8CE;">
+                <div style="flex:0 0 128px; color:#6E6C63;">マイク</div>
+                <div style="flex:1 1 160px; min-width:0; text-wrap:pretty;">音声入力中に、声を聞くため。</div>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:2px 16px; padding:12px 0 0; box-shadow:0 -1px 0 #DAD8CE;">
+                <div style="flex:0 0 128px; color:#6E6C63; white-space:nowrap;">アクセシビリティ</div>
+                <div style="flex:1 1 160px; min-width:0; text-wrap:pretty;"><svg viewBox="0 0 16 16" role="img" aria-label="地球儀" style="display:inline-block; width:.9em; height:.9em; vertical-align:-.1em; fill:none; stroke:currentColor; stroke-width:1.4;"><circle cx="8" cy="8" r="6.25"></circle><ellipse cx="8" cy="8" rx="2.6" ry="6.25"></ellipse><path d="M1.75 8h12.5"></path></svg>キーを検知し、テキストをペーストして、ペーストしたフィールドを読み返すため。読み返しは、英語などで手で直した語を覚えるためです。</div>
+              </div>
+            </div>
+          </li>
+        </ol>
+        <div style="margin-top:clamp(28px,4vw,48px); display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px 32px;">
+          <div style="padding-top:16px; border-top:1px solid #C9C7BC;">
+            <div style="font-weight:500;"><svg viewBox="0 0 16 16" role="img" aria-label="地球儀" style="display:inline-block; width:.9em; height:.9em; vertical-align:-.1em; fill:none; stroke:currentColor; stroke-width:1.4;"><circle cx="8" cy="8" r="6.25"></circle><ellipse cx="8" cy="8" rx="2.6" ry="6.25"></ellipse><path d="M1.75 8h12.5"></path></svg>キーで入力ソースが切り替わらなくなります</div>
+            <div style="font-size:15px; line-height:1.65; color:#5E5C54; text-wrap:pretty;">初回の起動時に、Tinkがこのキーを「何もしない」に設定します。入力ソースの切り替えには、これまでどおりControl + スペースバーが使えます。</div>
+          </div>
+          <div style="padding-top:16px; border-top:1px solid #C9C7BC;">
+            <div style="font-weight:500;">ウインドウもDockアイコンもなし</div>
+            <div style="font-size:15px; line-height:1.65; color:#5E5C54; text-wrap:pretty;">ふだんのTinkは表に出ません。ログイン時に起動し、キーが押されるのを待ちます。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer style="padding:0 clamp(20px,5vw,48px);">
+    <div style="max-width:1120px; margin:0 auto; padding:28px 0 44px; border-top:1px solid #C9C7BC; display:flex; flex-wrap:wrap; gap:12px 32px; font-size:13px; color:#5E5C54;">
+      <div style="flex:0 0 200px; display:flex; align-items:center; gap:6px; align-self:flex-start; font-size:15px; font-weight:500; color:#1B1A16;">
+        <img src="/tink-icon-1024.svg" alt="" width="24" height="24" style="display:block; margin-left:-2px; clip-path:inset(2.34375px round 7.5px);">
+        <span>Tink</span>
+      </div>
+      <div style="flex:1 1 560px; min-width:0; display:flex; flex-direction:column; gap:4px;">
+        <p style="margin:0; text-wrap:pretty;">このページは、ほかのサイトから何も読み込みません。フォントも、スクリプトも、アクセス解析も。</p>
+        <p style="margin:0; text-wrap:pretty;">Tinkは独立したソフトウェアです。Mac、macOS、iPhone、AirDropは、Apple Inc.の商標です。</p>
+      </div>
+    </div>
+  </footer>
+</div>
+      
+<script src="/badge-engine.js" defer></script>
+<script src="/demo.js" defer></script>
+<script src="/partage.js" defer></script>
+</body>
+</html>

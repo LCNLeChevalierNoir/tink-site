@@ -19,11 +19,15 @@
   // Une seule copie du script pour toutes les langues. Sans ces textes, la page garde l'état écrit dans le HTML, comme sans JavaScript.
   var src = document.getElementById('tink-textes');
   function tx(k) { return (src && src.getAttribute('data-' + k)) || ''; }
-  if (!tx('phrase-1') || !tx('mot-faux') || !tx('mot-juste') || !tx('consigne-idle')) return;
-  // Phrases « dictées », collées d'un bloc l'une après l'autre ; une espace ouvre la deuxième et la troisième.
+  if (!tx('phrase-1') || !tx('consigne-idle')) return;
+  // Phrases « dictées », collées d'un bloc l'une après l'autre ; une espace ouvre la deuxième et la troisième
+  // (data-phrase-sep la remplace : vide en japonais, qui s'écrit sans espaces).
   // La deuxième contient le mot mal écrit (W.bad). Une fois le mot appris, Tink l'écrit juste (W.good).
-  var S = [tx('phrase-1'), ' ' + tx('phrase-2'), ' ' + tx('phrase-3')];
+  // Sans data-mot-faux ni data-mot-juste (page japonaise : Tink n'apprend rien d'un texte japonais), pas de correction.
+  var sep = src.hasAttribute('data-phrase-sep') ? src.getAttribute('data-phrase-sep') : ' ';
+  var S = [tx('phrase-1'), sep + tx('phrase-2'), sep + tx('phrase-3')];
   var W = { bad: tx('mot-faux'), good: tx('mot-juste') };
+  var fixes = !!(W.bad && W.good);
   // Durées, en ms (fiche de portage).
   var D = { hold: 180, dbl: 350, arm: 500, min: 700, write: 700, autoWait: 700, autoTalk: [3800, 2000, 1600], autoRest: 2400, autoEnd: 4000, fixWait: 1300, fixSel: 500, fixKey: 80, fixBack: 500, learnWait: 700, learnHold: 2600, learnRest: 3600 };
   // Consignes sous la touche : data-consigne-<état> (idle, auto, arming, hold, latched, writing, pasted, tap, short, fix, learned, again).
@@ -108,8 +112,8 @@
     var el = Date.now() - t0;
     badge.go('writing'); put({ ph: 'writing', latched: false });
     later(Math.max(D.write, el / 10), function () {
-      var i = n % S.length, auto = m.auto, bad = i === 1 && !learned; n++;
-      var s = i === 1 && !bad ? S[1].replace(W.bad, W.good) : S[i];
+      var i = n % S.length, auto = m.auto, bad = fixes && i === 1 && !learned; n++;
+      var s = fixes && i === 1 && !bad ? S[1].replace(W.bad, W.good) : S[i];
       badge.go('pasted');
       put({ ph: 'idle', auto: false, hint: 'pasted', note: i && !bad && learned && !learnDue ? 'again' : null, text: i === 0 ? s : m.text + s });
       owe(K.HOLD.pasted);
