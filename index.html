@@ -15,7 +15,7 @@
 })(document.documentElement, navigator);
 </script>
 <style>
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:68px}
 body{margin:0;background:#EBE9E2}
 a{color:#1B1A16}
 a:hover{color:#5E5C54}
@@ -38,6 +38,29 @@ html:not(.sans-js) .sans-js-seulement{display:none !important}
 <body>
 <div style="font:400 17px/1.5 'Helvetica Neue',Helvetica,Arial,sans-serif; font-variant-numeric:tabular-nums; color:#1B1A16; -webkit-font-smoothing:antialiased;">
 
+  <div class="avec-js" id="barre" hidden role="region" aria-label="Installer Tink" style="position:fixed; z-index:10; left:0; right:0; top:0; padding:0 clamp(20px,5vw,48px); background:#EBE9E2; box-shadow:0 1px 0 #C9C7BC; transform:translateY(calc(-100% - 1px)); visibility:hidden;">
+      <div style="max-width:1120px; margin:0 auto; box-sizing:border-box; min-height:56px; padding:6px 0; display:flex; align-items:center; gap:12px;">
+        <img src="tink-icon-1024.svg" alt="" width="32" height="32" style="flex:none; display:block; margin-left:-3px; clip-path:inset(3.125px round 10px);">
+        
+          <div class="sur-mac" style="flex:1 1 0; min-width:0; display:flex; align-items:center; gap:12px;">
+            <div style="flex:1 1 0; min-width:0; display:flex; flex-direction:column; font-size:13px; line-height:1.3; color:#5E5C54;">
+              <span style="font-size:14px; font-weight:500; color:#1B1A16;">Tink.dmg</span>
+              <span>moins de 10 Mo</span>
+            </div>
+            <a class="e2 e3 e4" href="Tink.dmg" download="Tink.dmg" style="flex:none; display:inline-flex; align-items:center; gap:8px; height:44px; padding:0 18px 0 15px; border-radius:22px; background:#1B1A16; color:#FBF9F2; font-size:15px; line-height:1; font-weight:500; text-decoration:none; white-space:nowrap; transition:box-shadow .12s linear;"><svg viewBox="0 0 16 16" width="16" height="16" style="display:block; flex:none; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round;"><path d="M8 2.5v8.5"></path><path d="M4.25 7.5L8 11.25l3.75-3.75"></path><path d="M3.5 13.75h9"></path></svg>Télécharger Tink</a>
+          </div>
+
+          <div class="sur-tactile" style="flex:1 1 0; min-width:0; display:flex; align-items:center; gap:12px;">
+            <div style="flex:1 1 0; min-width:0; display:flex; flex-direction:column; font-size:13px; line-height:1.3; color:#5E5C54;">
+              <span id="barre-texte" style="text-wrap:pretty;">À ouvrir sur ton Mac</span>
+              <span style="font-size:15px; font-weight:500; color:#1B1A16; -webkit-user-select:all; user-select:all;">tink.here</span>
+            </div>
+            <button class="e3 e4" type="button" id="barre-bouton" style="flex:none; appearance:none; margin:0; display:inline-flex; align-items:center; height:44px; padding:0 18px; border-radius:22px; border:1.5px solid #1B1A16; background:transparent; color:#1B1A16; font:inherit; font-size:15px; line-height:1; font-weight:500; white-space:nowrap; cursor:pointer;"></button>
+          </div>
+        
+      </div>
+    </div>
+
   <header style="padding:0 clamp(20px,5vw,48px);">
     <div style="max-width:1120px; margin:0 auto; min-height:72px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 24px;">
       <div style="display:flex; align-items:center; gap:8px; font-size:19px; font-weight:500; letter-spacing:-.01em;">
@@ -58,12 +81,12 @@ html:not(.sans-js) .sans-js-seulement{display:none !important}
         <h1 style="margin:18px 0 0; font-size:clamp(44px,6.4vw,84px); line-height:.98; font-weight:500; letter-spacing:-.035em; text-wrap:balance;">Tink écrit ce que tu dis.</h1>
         <p style="margin:24px 0 0; max-width:29em; font-size:clamp(17px,1.6vw,19px); text-wrap:pretty;">Tiens la touche <svg viewBox="0 0 16 16" role="img" aria-label="globe" style="display:inline-block; width:.9em; height:.9em; vertical-align:-.1em; fill:none; stroke:currentColor; stroke-width:1.4;"><circle cx="8" cy="8" r="6.25"></circle><ellipse cx="8" cy="8" rx="2.6" ry="6.25"></ellipse><path d="M1.75 8h12.5"></path></svg> (ou fn), parle, relâche : le texte arrive là où se trouve ton curseur, dans n’importe quelle app. Ta voix reste sur ton Mac.</p>
         
-          <div class="sur-mac" style="margin-top:32px; display:flex; flex-wrap:wrap; align-items:center; gap:12px 18px;">
+          <div class="sur-mac" data-tink-cta="haut" style="margin-top:32px; display:flex; flex-wrap:wrap; align-items:center; gap:12px 18px;">
             <a class="e2 e3 e4" href="Tink.dmg" download="Tink.dmg" style="display:inline-flex; align-items:center; gap:10px; height:52px; padding:0 26px 0 22px; border-radius:26px; background:#1B1A16; color:#FBF9F2; font-size:16px; line-height:1; font-weight:500; text-decoration:none; transition:box-shadow .12s linear;"><svg viewBox="0 0 16 16" width="16" height="16" style="display:block; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round;"><path d="M8 2.5v8.5"></path><path d="M4.25 7.5L8 11.25l3.75-3.75"></path><path d="M3.5 13.75h9"></path></svg>Télécharger Tink</a>
             <span style="font-size:14px; color:#5E5C54;">Tink.dmg · moins de 10 Mo</span>
           </div>
 
-          <div class="sur-tactile" style="margin-top:32px; align-self:stretch; box-sizing:border-box; background:#FBF9F2; border-radius:16px; padding:20px; display:flex; flex-direction:column; align-items:flex-start;">
+          <div class="sur-tactile" data-tink-cta="haut" style="margin-top:32px; align-self:stretch; box-sizing:border-box; background:#FBF9F2; border-radius:16px; padding:20px; display:flex; flex-direction:column; align-items:flex-start;">
             <div style="text-wrap:pretty;">Pour installer Tink, ouvre cette adresse sur ton Mac :</div>
             <div style="margin-top:6px; font-size:34px; line-height:1.1; font-weight:500; letter-spacing:-.03em; -webkit-user-select:all; user-select:all;">tink.here</div>
             
@@ -390,7 +413,7 @@ html:not(.sans-js) .sans-js-seulement{display:none !important}
             </div>
             <div style="flex:1 1 280px; min-width:0;">
               
-                <a class="e2 e3 e4 sur-mac" href="Tink.dmg" download="Tink.dmg" style="display:inline-flex; align-items:center; gap:10px; height:52px; padding:0 26px 0 22px; border-radius:26px; background:#1B1A16; color:#FBF9F2; font-size:16px; line-height:1; font-weight:500; text-decoration:none; transition:box-shadow .12s linear;"><svg viewBox="0 0 16 16" width="16" height="16" style="display:block; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round;"><path d="M8 2.5v8.5"></path><path d="M4.25 7.5L8 11.25l3.75-3.75"></path><path d="M3.5 13.75h9"></path></svg>Télécharger Tink</a>
+                <a class="e2 e3 e4 sur-mac" data-tink-cta="etape" href="Tink.dmg" download="Tink.dmg" style="display:inline-flex; align-items:center; gap:10px; height:52px; padding:0 26px 0 22px; border-radius:26px; background:#1B1A16; color:#FBF9F2; font-size:16px; line-height:1; font-weight:500; text-decoration:none; transition:box-shadow .12s linear;"><svg viewBox="0 0 16 16" width="16" height="16" style="display:block; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round;"><path d="M8 2.5v8.5"></path><path d="M4.25 7.5L8 11.25l3.75-3.75"></path><path d="M3.5 13.75h9"></path></svg>Télécharger Tink</a>
 
                 <div class="sur-tactile" style="font-size:15px; text-wrap:pretty;">Cette étape se fait sur ton Mac.</div>
 
