@@ -15,26 +15,20 @@
   var rejouer = document.getElementById('demo-rejouer');
   if (!DB || !host || !key || !texteA || !mot || !texteB || !consigne) return;
 
-  // Phrases « dictées », collées d'un bloc l'une après l'autre.
+  // Textes de la page : l'élément caché #tink-textes, un attribut data-<clé> par texte (fiche de portage, « Textes des scripts »).
+  // Une seule copie du script pour toutes les langues. Sans ces textes, la page garde l'état écrit dans le HTML, comme sans JavaScript.
+  var src = document.getElementById('tink-textes');
+  function tx(k) { return (src && src.getAttribute('data-' + k)) || ''; }
+  if (!tx('phrase-1') || !tx('mot-faux') || !tx('mot-juste') || !tx('consigne-idle')) return;
+  // Phrases « dictées », collées d'un bloc l'une après l'autre ; une espace ouvre la deuxième et la troisième.
   // La deuxième contient le mot mal écrit (W.bad). Une fois le mot appris, Tink l'écrit juste (W.good).
-  var S = ['Merci pour ce matin. Je t’envoie le compte rendu avant midi, avec les deux points qu’il reste à trancher.', ' On peut se voir jeudi à Kervoale pour en parler ?', ' Dis-moi si Kervoal t’arrange.'];
-  var W = { bad: 'Kervoale', good: 'Kervoal' };
+  var S = [tx('phrase-1'), ' ' + tx('phrase-2'), ' ' + tx('phrase-3')];
+  var W = { bad: tx('mot-faux'), good: tx('mot-juste') };
   // Durées, en ms (fiche de portage).
   var D = { hold: 180, dbl: 350, arm: 500, min: 700, write: 700, autoWait: 700, autoTalk: [3800, 2000, 1600], autoRest: 2400, autoEnd: 4000, fixWait: 1300, fixSel: 500, fixKey: 80, fixBack: 500, learnWait: 700, learnHold: 2600, learnRest: 3600 };
-  var H = {
-    idle: 'Tiens cette touche pour essayer, ou appuie deux fois.',
-    auto: 'Démonstration. Tiens cette touche pour essayer toi-même.',
-    arming: 'Garde la touche enfoncée.',
-    hold: 'Tink écoute. Relâche pour écrire.',
-    latched: 'La dictée reste allumée. Un appui l’arrête.',
-    writing: 'Tink écrit…',
-    pasted: 'Collé. Le texte arrive d’un bloc, là où est le curseur.',
-    tap: 'Un appui bref n’écrit rien. Tiens la touche, ou appuie deux fois.',
-    short: 'Trop court. Tiens la touche le temps d’une phrase.',
-    fix: 'Correction à la main : « Kervoale » devient « Kervoal ».',
-    learned: 'Tink a appris « Kervoal » : il l’écrira juste.',
-    again: 'Collé. Cette fois, « Kervoal » est écrit juste.'
-  };
+  // Consignes sous la touche : data-consigne-<état> (idle, auto, arming, hold, latched, writing, pasted, tap, short, fix, learned, again).
+  var H = {};
+  ['idle', 'auto', 'arming', 'hold', 'latched', 'writing', 'pasted', 'tap', 'short', 'fix', 'learned', 'again'].forEach(function (k) { H[k] = tx('consigne-' + k); });
 
   var m = { ph: 'idle', latched: false, auto: false, pressed: false, text: '', hint: 'idle', demo: false, note: null, fix: null };
   var T = [], n = 0, loop = false, due = false, vis = true, learned = false, learnDue = false, fixOn = false;
@@ -196,7 +190,9 @@
   // Démarrage : le moteur du badge, l'état « Appris », puis la lecture automatique (sauf « Réduire les animations »).
   K = DB.K;
   // État « Appris » : le moteur ne le connaît pas. Mêmes valeurs que dans « Mots appris Tink ».
-  if (!K.LABEL.learned) { K.LABEL.learned = 'Appris'; K.LCOL.learned = K.C.ivory; K.ICON.learned = ['M3.5 8h9', 'M8 3.5v9']; K.DRAW.learned = [[180, 0], [180, 120]]; }
+  // Libellés du badge dans la langue de la page, avant de construire le badge (le moteur les lit à la construction).
+  ['arming', 'listening', 'writing', 'pasted', 'silence', 'learned'].forEach(function (k) { var v = tx('badge-' + k); if (v) K.LABEL[k] = v; });
+  if (!K.LCOL.learned) { K.LCOL.learned = K.C.ivory; K.ICON.learned = ['M3.5 8h9', 'M8 3.5v9']; K.DRAW.learned = [[180, 0], [180, 120]]; }
   K.HOLD.learned = D.learnHold;
   var tStart = performance.now(), tt = function () { return (performance.now() - tStart) / 1000; };
   badge = new DB.Badge(host, { reduce: rm(), level: function () { return DB.voice(tt()); }, bands: function () { return DB.voiceBands(tt(), DB.voice(tt())); }, onTink: tink });

@@ -1,35 +1,33 @@
-/* Partage du lien et barre de téléchargement (page française, à la racine).
-   - Encart « écran tactile » : partager le lien de la page, sinon le copier, sinon rien.
-     Sans ce script, la partie partage reste cachée : la phrase et l'adresse suffisent.
-   - Barre (dessinée par Claude Design, fiche « Barre de téléchargement ») : fixée en haut, montrée une fois le bloc
-     du haut passé derrière elle, retirée tant que le bouton de l'étape 1 est entier à l'écran. Sur ordinateur, le
-     bouton ; sur téléphone, l'adresse et le partage, qui partagent l'état de l'encart. Téléphone sans partage ni
-     copie : pas de barre. Sans ce script : pas de barre. */
+/* Partage du lien et barre de téléchargement. Une seule copie du script pour toutes les langues :
+   textes et adresse viennent de l'élément caché #tink-textes de la page (data-partage-url, data-partager…,
+   data-copier…, data-barre-…).
+   - Encart « écran tactile » : partager l'adresse de la page (feuille de partage, AirDrop sur iPhone), sinon la copier.
+     Sans partage ni copie possibles : rien sous l'adresse.
+   - Barre (fiche « Barre de téléchargement ») : fixée en haut, montrée une fois le haut de page passé derrière elle,
+     retirée tant que le bouton de l'étape 1 est entier à l'écran. Sur ordinateur, le bouton ; sur téléphone, l'adresse
+     et le partage, qui partagent l'état de l'encart. Téléphone sans partage ni copie : pas de barre.
+   Sans JavaScript : ni partage, ni barre. */
 (function () {
   'use strict';
+  var src = document.getElementById('tink-textes');
+  if (!src) return;
+  function tx(k) { return src.getAttribute('data-' + k) || ''; }
   function $(id) { return document.getElementById(id); }
-  var LIEN = 'https://tink.here/';
-  var android = document.documentElement.classList.contains('cas-android');
+  var racine = document.documentElement;
+  var android = racine.classList.contains('cas-android');
   var tactile = window.matchMedia ? window.matchMedia('(hover: none) and (pointer: coarse)') : null;
   function telephone() { return android || !!(tactile && tactile.matches); }
 
-  // Choix de l'état, dans l'ordre : feuille de partage, copie, rien.
-  var mode = typeof navigator.share === 'function' ? 'feuille'
+  // Partage : feuille de partage, sinon copie, sinon rien.
+  var lien = tx('partage-url');
+  var mode = !lien ? null : typeof navigator.share === 'function' ? 'feuille'
     : (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') ? 'copie' : null;
-  var E = mode === 'feuille' ? {
-    label: 'Partager le lien',
-    aide: android ? 'Envoie-toi le lien par message, pour l’ouvrir sur ton Mac.' : 'Depuis un iPhone, AirDrop ouvre la page sur ton Mac.',
-    ok: 'Lien partagé. Ouvre-le sur ton Mac.',
-    echec: 'Le partage n’a pas marché. Sur ton Mac, tape tink.here.',
-    barreOk: 'Lien partagé'
-  } : mode === 'copie' ? {
-    label: 'Copier le lien',
-    aide: 'Colle-le dans un message ou une note, pour le retrouver sur ton Mac.',
-    ok: 'Lien copié. Colle-le dans un message ou une note, pour le retrouver sur ton Mac.',
-    echec: 'La copie n’a pas marché. Sur ton Mac, tape tink.here.',
-    barreOk: 'Lien copié'
-  } : null;
-  var BARRE_AIDE = 'À ouvrir sur ton Mac', BARRE_ECHEC = 'Ça n’a pas marché. À taper sur ton Mac';
+  var E = mode === 'feuille'
+    ? { bouton: tx('partager'), aide: tx(android ? 'partager-aide-android' : 'partager-aide'), ok: tx('partager-ok'), echec: tx('partager-echec'), barreOk: tx('barre-partage-ok') }
+    : mode === 'copie'
+    ? { bouton: tx('copier'), aide: tx('copier-aide'), ok: tx('copier-ok'), echec: tx('copier-echec'), barreOk: tx('barre-copie-ok') }
+    : null;
+  if (E && !E.bouton) E = null;
 
   var bloc = $('partage'), bouton = $('partage-bouton'), ligne = $('partage-texte');
   var barre = $('barre'), barreBouton = $('barre-bouton'), barreTexte = $('barre-texte');
@@ -37,25 +35,20 @@
   // Un seul état pour l'encart et la barre : null (aide), 'ok' ou 'echec'. L'annonce vient de la ligne de l'encart.
   function dire(k) {
     if (ligne) ligne.textContent = k === 'ok' ? E.ok : k === 'echec' ? E.echec : E.aide;
-    if (barreTexte) barreTexte.textContent = k === 'ok' ? E.barreOk : k === 'echec' ? BARRE_ECHEC : BARRE_AIDE;
+    if (barreTexte) barreTexte.textContent = k === 'ok' ? E.barreOk : k === 'echec' ? tx('barre-echec') : tx('barre-aide');
   }
   function partager() {
     dire(null);
     if (mode === 'feuille') {
-      // Appelé dans le gestionnaire du clic, sans attente : sinon le navigateur refuse.
-      var p;
-      try { p = navigator.share({ title: 'Tink, dictée pour Mac', url: LIEN }); }
-      catch (e) { return dire('echec'); }
-      Promise.resolve(p).then(function () { dire('ok'); }, function (e) {
-        if (!e || e.name !== 'AbortError') dire('echec');
-      });
+      var p; try { p = navigator.share({ title: tx('partage-titre'), url: lien }); } catch (e) { return dire('echec'); }
+      Promise.resolve(p).then(function () { dire('ok'); }, function (e) { if (!e || e.name !== 'AbortError') dire('echec'); });
     } else {
-      navigator.clipboard.writeText(LIEN).then(function () { dire('ok'); }, function () { dire('echec'); });
+      navigator.clipboard.writeText(lien).then(function () { dire('ok'); }, function () { dire('echec'); });
     }
   }
   if (E) {
-    if (bloc && bouton && ligne) { bouton.textContent = E.label; bouton.addEventListener('click', partager); bloc.hidden = false; }
-    if (barreBouton) { barreBouton.textContent = E.label; barreBouton.addEventListener('click', partager); }
+    if (bloc && bouton && ligne) { bouton.textContent = E.bouton; bouton.addEventListener('click', partager); bloc.hidden = false; }
+    if (barreBouton) { barreBouton.textContent = E.bouton; barreBouton.addEventListener('click', partager); }
     dire(null);
   }
 
