@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tink: dictado para Mac</title>
-<meta name="description" content="Mantén presionada la tecla globo, habla y suelta: Tink escribe lo que dices, donde esté tu cursor. Tu voz no sale de tu Mac. Para Mac con chip de Apple y macOS 13 o posterior.">
+<title>Tink: dictado con IA para Mac</title>
+<meta name="description" content="Tú hablas, la IA escribe: con puntuación, sin los «eh», casi 4 veces más rápido que escribir en el teclado. La IA funciona en tu Mac y tu voz nunca sale de él. Gratis, sin cuenta. Para Mac con chip de Apple y macOS 13 o posterior.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tink">
 <meta property="og:locale" content="es_ES">
@@ -15,8 +15,8 @@
 <meta property="og:locale:alternate" content="pt_BR">
 <meta property="og:locale:alternate" content="ja_JP">
 <meta property="og:url" content="https://tink.here/es/">
-<meta property="og:title" content="Tink: dictado para Mac">
-<meta property="og:description" content="Mantén presionada la tecla globo, habla y suelta: Tink escribe lo que dices, donde esté tu cursor. Tu voz no sale de tu Mac.">
+<meta property="og:title" content="Tink: dictado con IA para Mac">
+<meta property="og:description" content="Tú hablas, la IA escribe: con puntuación, sin los «eh», casi 4 veces más rápido que escribir en el teclado. La IA funciona en tu Mac y tu voz nunca sale de él. Gratis, sin cuenta.">
 <meta property="og:image" content="https://tink.here/tink-apercu.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -80,11 +80,15 @@ html:not(.sans-js) .sans-js-seulement{display:none !important}
 <body>
 <div style="padding-top:56px; font:400 17px/1.5 'Helvetica Neue',Helvetica,Arial,sans-serif; font-variant-numeric:tabular-nums; color:#1B1A16; -webkit-font-smoothing:antialiased;">
   <div id="tink-textes" hidden
-    data-phrase-1="Gracias por lo de esta mañana. Te envío el acta antes de mediodía, con los dos puntos que quedan por decidir."
-    data-phrase-2="¿Podemos vernos el jueves en Baldescoba para hablarlo?"
-    data-phrase-3="Dime si Valdescoba te conviene."
-    data-mot-faux="Baldescoba"
-    data-mot-juste="Valdescoba"
+    data-dit-1="[eh] ya voy para allá [mmm] quieres que compre pan en el camino"
+    data-ecrit-1="Ya voy para allá. ¿Quieres que compre pan en el camino?"
+    data-gain-1="Dicho como salió. Escrito con puntuación, sin los «eh»."
+    data-dit-2="[um] sounds good see you on saturday"
+    data-ecrit-2="Sounds good, see you on Saturday."
+    data-gain-2="Tink adivina tu idioma, entre siete."
+    data-dit-3="me llegaron las fotos quedaron increíbles gracias te llamo mañana por la tarde"
+    data-ecrit-3="Me llegaron las fotos, quedaron increíbles. Gracias, te llamo mañana por la tarde."
+    data-gain-3="5 segundos de voz, pegados 0,7 segundos después."
     data-consigne-idle="Mantén presionada esta tecla para probar, o presiónala dos veces."
     data-consigne-auto="Demostración. Mantén presionada esta tecla para probarlo tú."
     data-consigne-arming="Sigue presionando la tecla."
@@ -94,16 +98,12 @@ html:not(.sans-js) .sans-js-seulement{display:none !important}
     data-consigne-pasted="Pegado. El texto llega de una vez, donde está el cursor."
     data-consigne-tap="Una presión breve no escribe nada. Mantén presionada la tecla, o presiónala dos veces."
     data-consigne-short="Demasiado corto. Mantén presionada la tecla lo que dura una frase."
-    data-consigne-fix="Corrección a mano: «Baldescoba» pasa a ser «Valdescoba»."
-    data-consigne-learned="Tink aprendió «Valdescoba»: a partir de ahora lo escribirá bien."
-    data-consigne-again="Pegado. Esta vez, «Valdescoba» está bien escrito."
     data-badge-arming="Un momento…"
     data-badge-listening="Habla"
     data-badge-writing="Escribiendo…"
     data-badge-pasted="Pegado"
     data-badge-silence="No escuché nada"
-    data-badge-learned="Aprendido"
-    data-partage-titre="Tink: dictado para Mac"
+    data-partage-titre="Tink: dictado con IA para Mac"
     data-partage-url="https://tink.here/es/"
     data-partager="Compartir enlace"
     data-partager-aide="Desde un iPhone, AirDrop abre la página en tu Mac."
@@ -175,57 +175,40 @@ html:not(.sans-js) .sans-js-seulement{display:none !important}
   </header>
 
   <section style="padding:0 clamp(20px,5vw,48px);">
-    <div style="max-width:1120px; margin:0 auto; padding:clamp(24px,5vw,72px) 0 clamp(56px,8vw,112px); display:flex; flex-wrap:wrap; align-items:center; gap:48px 56px;">
+    <div style="max-width:1120px; margin:0 auto; padding:clamp(24px,5vw,72px) 0 clamp(56px,8vw,112px); display:flex; flex-wrap:wrap; align-items:center; gap:32px 56px;">
       <div style="flex:1 1 400px; min-width:0; display:flex; flex-direction:column; align-items:flex-start;">
-        <div style="font-size:11px; line-height:1.4; font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:#5E5C54; display:flex; align-items:center; gap:8px; white-space:nowrap;"><span aria-hidden="true" style="flex:none; width:10px; height:10px; box-sizing:border-box; border-radius:5px; border:2px solid #F4641D;"></span><span>Dictado para Mac</span></div>
-        <h1 style="margin:18px 0 0; font-size:clamp(44px,6.4vw,84px); line-height:.98; font-weight:500; letter-spacing:-.035em; text-wrap:balance;">Tink escribe lo que dices.</h1>
-        <p style="margin:24px 0 0; max-width:29em; font-size:clamp(17px,1.6vw,19px); text-wrap:pretty;">Mantén presionada la tecla <svg viewBox="0 0 16 16" role="img" aria-label="globo" style="display:inline-block; width:.9em; height:.9em; vertical-align:-.1em; fill:none; stroke:currentColor; stroke-width:1.4;"><circle cx="8" cy="8" r="6.25"></circle><ellipse cx="8" cy="8" rx="2.6" ry="6.25"></ellipse><path d="M1.75 8h12.5"></path></svg> (o fn), habla y suelta: el texto aparece donde esté tu cursor, en cualquier app. Tu voz no sale de tu Mac.</p>
+        <div style="font-size:11px; line-height:1.4; font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:#5E5C54; display:flex; align-items:center; gap:8px; white-space:nowrap;"><span aria-hidden="true" style="flex:none; width:10px; height:10px; box-sizing:border-box; border-radius:5px; border:2px solid #F4641D;"></span><span>Dictado con IA para Mac</span></div>
+        <h1 style="margin:18px 0 0; font-size:clamp(44px,6.4vw,84px); line-height:.98; font-weight:500; letter-spacing:-.035em; text-wrap:balance;">Tú hablas, la IA escribe.</h1>
+        <p style="margin:clamp(18px,2.2vw,24px) 0 0; max-width:29em; font-size:clamp(17px,1.6vw,19px); text-wrap:pretty;">Mantén presionada la tecla <svg viewBox="0 0 16 16" role="img" aria-label="globo" style="display:inline-block; width:.9em; height:.9em; vertical-align:-.1em; fill:none; stroke:currentColor; stroke-width:1.4;"><circle cx="8" cy="8" r="6.25"></circle><ellipse cx="8" cy="8" rx="2.6" ry="6.25"></ellipse><path d="M1.75 8h12.5"></path></svg> y habla como piensas, sin detenerte: la IA pone la puntuación y quita los «eh». En cualquier app, casi 4 veces más rápido que escribir en el teclado. Funciona en tu Mac: tu voz nunca sale de él.</p>
+        <p style="margin:14px 0 0; font-size:clamp(17px,1.6vw,19px); font-weight:500; text-wrap:pretty;">Gratis. Sin cuenta ni registro.</p>
         
-          <div class="sur-mac" style="margin-top:32px; display:flex; flex-wrap:wrap; align-items:center; gap:12px 18px;">
-            <a class="e3 e4 e5" href="https://github.com/LCNLeChevalierNoir/tink-site/releases/latest/download/Tink.dmg" download="Tink.dmg" style="display:inline-flex; align-items:center; gap:10px; height:52px; padding:0 26px 0 22px; border-radius:26px; background:#1B1A16; color:#FBF9F2; font-size:16px; line-height:1; font-weight:500; text-decoration:none; transition:box-shadow .12s linear;"><svg viewBox="0 0 16 16" width="16" height="16" style="display:block; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round;"><path d="M8 2.5v8.5"></path><path d="M4.25 7.5L8 11.25l3.75-3.75"></path><path d="M3.5 13.75h9"></path></svg>Descargar Tink</a>
-            <span style="font-size:14px; color:#5E5C54;">Tink.dmg · menos de 10 MB</span>
-          </div>
-
-          <div class="sur-tactile" style="margin-top:32px; align-self:stretch; box-sizing:border-box; background:#FBF9F2; border-radius:16px; padding:20px; display:flex; flex-direction:column; align-items:flex-start;">
-            <div style="text-wrap:pretty;">Para instalar Tink, abre esta dirección en tu Mac:</div>
-            <div style="margin-top:6px; font-size:34px; line-height:1.1; font-weight:500; letter-spacing:-.03em; -webkit-user-select:all; user-select:all;">tink.here/es</div>
-            
-              <div id="partage" hidden style="margin-top:18px; padding-top:16px; align-self:stretch; box-shadow:0 -1px 0 #DAD8CE; display:flex; flex-direction:column; align-items:flex-start; gap:10px;">
-                <button class="e4 e5" type="button" id="partage-bouton" style="appearance:none; margin:0; display:inline-flex; align-items:center; height:48px; padding:0 22px; border-radius:24px; border:1.5px solid #1B1A16; background:transparent; color:#1B1A16; font:inherit; font-size:16px; line-height:1; font-weight:500; cursor:pointer;"></button>
-                <div id="partage-texte" role="status" style="font-size:15px; color:#6E6C63; text-wrap:pretty;"></div>
-              </div>
-            
+          <div class="sur-mac" style="align-self:stretch; display:flex; flex-direction:column; align-items:flex-start;">
+            <div style="margin-top:24px; display:flex; flex-wrap:wrap; align-items:center; gap:12px 18px;">
+              <a class="e3 e4 e5" href="https://github.com/LCNLeChevalierNoir/tink-site/releases/latest/download/Tink.dmg" download="Tink.dmg" style="display:inline-flex; align-items:center; gap:10px; height:52px; padding:0 26px 0 22px; border-radius:26px; background:#1B1A16; color:#FBF9F2; font-size:16px; line-height:1; font-weight:500; text-decoration:none; transition:box-shadow .12s linear;"><svg viewBox="0 0 16 16" width="16" height="16" style="display:block; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round;"><path d="M8 2.5v8.5"></path><path d="M4.25 7.5L8 11.25l3.75-3.75"></path><path d="M3.5 13.75h9"></path></svg>Descargar Tink</a>
+              <span style="font-size:14px; color:#5E5C54;">Tink.dmg · menos de 10 MB</span>
+            </div>
+            <p style="margin:18px 0 0; max-width:31em; font-size:14px; color:#5E5C54; text-wrap:pretty;">Para Mac con chip de Apple (M1 o posterior), con macOS 13 Ventura o posterior. No para Mac con Intel. <a class="e1" href="#requirements" style="color:#1B1A16; text-underline-offset:3px; white-space:nowrap;">Comprobar mi Mac</a></p>
           </div>
         
-        <p style="margin:18px 0 0; max-width:31em; font-size:14px; color:#5E5C54; text-wrap:pretty;">Para Mac con chip de Apple (M1 o posterior), con macOS 13 Ventura o posterior. No para Mac con Intel. <a class="e1" href="#requirements" style="color:#1B1A16; text-underline-offset:3px; white-space:nowrap;">Comprobar mi Mac</a></p>
       </div>
 
       <div style="flex:1 1 440px; min-width:0; display:flex; flex-direction:column; gap:16px;">
-        <div style="position:relative; min-height:440px; display:flex; flex-direction:column; background:#FBF9F2; border-radius:16px; overflow:hidden; font-size:16px; line-height:1.55;">
-          <div style="padding:20px 28px 0;">
-            <div style="display:flex; gap:12px; padding:9px 0; box-shadow:0 1px 0 #DAD8CE; font-size:14px;"><span style="flex:0 0 52px; color:#6E6C63;">Para</span><span>Lucía</span></div>
-            <div style="display:flex; gap:12px; padding:9px 0; box-shadow:0 1px 0 #DAD8CE; font-size:14px;"><span style="flex:0 0 52px; color:#6E6C63;">Asunto</span><span>Esta mañana</span></div>
-            <p style="margin:18px 0 10px;">Hola, Lucía:</p>
-            <p style="margin:0;"><span class="sans-js-seulement">Gracias por lo de esta mañana. Te envío el acta antes de mediodía, con los dos puntos que quedan por decidir.</span><span class="avec-js" id="demo-texte"></span><span id="demo-mot" style="border-radius:2px; background:transparent;"></span><span id="demo-curseur-mot" style="display:none; width:1.5px; height:19px; margin:0 -.75px; vertical-align:-4px; background:#1B1A16;"></span><span id="demo-texte-b"></span><span id="demo-curseur" style="display:inline-block; width:1.5px; height:19px; margin-left:1px; vertical-align:-4px; background:#1B1A16;"></span></p>
+        <div style="position:relative; min-height:352px; display:flex; flex-direction:column; background:#FBF9F2; border-radius:16px; overflow:hidden;">
+          <div style="padding:16px clamp(20px,2.4vw,28px) 18px; background:#1B1A16; color:#FBF9F2;">
+            <div style="font-size:11px; line-height:1.4; font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:#B2B0A5;">Tú dices</div>
+            <p id="demo-dits" style="margin:8px 0 0; min-height:4.35em; font-size:clamp(15px,1.4vw,17px); line-height:1.45;"><span style="color:#8D8B81; opacity:1; text-decoration-line:line-through; text-decoration-color:#F4641D; text-decoration-thickness:1.5px; transition:opacity .12s linear;">eh</span><span> </span><span style="color:#FBF9F2; opacity:1; text-decoration-line:none; text-decoration-color:#F4641D; text-decoration-thickness:1.5px; transition:opacity .12s linear;">ya</span><span> </span><span style="color:#FBF9F2; opacity:1; text-decoration-line:none; text-decoration-color:#F4641D; text-decoration-thickness:1.5px; transition:opacity .12s linear;">voy</span><span> </span><span style="color:#FBF9F2; opacity:1; text-decoration-line:none; text-decoration-color:#F4641D; text-decoration-thickness:1.5px; transition:opacity .12s linear;">para</span><span> </span><span style="color:#FBF9F2; opacity:1; text-decoration-line:none; text-decoration-color:#F4641D; text-decoration-thickness:1.5px; transition:opacity .12s linear;">allá</span><span> </span><span style="color:#8D8B81; opacity:1; text-decoration-line:line-through; text-decoration-color:#F4641D; text-decoration-thickness:1.5px; transition:opacity .12s linear;">mmm</span><span> </span><span style="color:#FBF9F2; opacity:1; text-decoration-line:none; text-decoration-color:#F4641D; text-decoration-thickness:1.5px; transition:opacity .12s linear;">quieres</span><span> </span><span style="color:#FBF9F2; opacity:1; text-decoration-line:none; text-decoration-color:#F4641D; text-decoration-thickness:1.5px; transition:opacity .12s linear;">que</span><span> </span><span style="color:#FBF9F2; opacity:1; text-decoration-line:none; text-decoration-color:#F4641D; text-decoration-thickness:1.5px; transition:opacity .12s linear;">compre</span><span> </span><span style="color:#FBF9F2; opacity:1; text-decoration-line:none; text-decoration-color:#F4641D; text-decoration-thickness:1.5px; transition:opacity .12s linear;">pan</span><span> </span><span style="color:#FBF9F2; opacity:1; text-decoration-line:none; text-decoration-color:#F4641D; text-decoration-thickness:1.5px; transition:opacity .12s linear;">en</span><span> </span><span style="color:#FBF9F2; opacity:1; text-decoration-line:none; text-decoration-color:#F4641D; text-decoration-thickness:1.5px; transition:opacity .12s linear;">el</span><span> </span><span style="color:#FBF9F2; opacity:1; text-decoration-line:none; text-decoration-color:#F4641D; text-decoration-thickness:1.5px; transition:opacity .12s linear;">camino</span></p>
           </div>
-          <div style="flex:1 0 132px;"></div>
-          <div aria-hidden="true" style="position:absolute; left:50%; bottom:8px; transform:translateX(-50%); display:flex; gap:8px; padding:8px; border-radius:16px; background:rgba(235,233,226,.9); box-shadow:inset 0 0 0 1px #DAD8CE;">
-            <div style="width:30px; height:30px; border-radius:8px; background:#C9C7BC;"></div>
-            <div style="width:30px; height:30px; border-radius:8px; background:#C9C7BC;"></div>
-            <div style="width:30px; height:30px; border-radius:8px; background:#C9C7BC;"></div>
-            <div style="width:30px; height:30px; border-radius:8px; background:#C9C7BC;"></div>
-            <div style="width:30px; height:30px; border-radius:8px; background:#C9C7BC;"></div>
-            <div style="width:30px; height:30px; border-radius:8px; background:#C9C7BC;"></div>
-            <div style="width:30px; height:30px; border-radius:8px; background:#C9C7BC;"></div>
+          <div style="flex:1; display:flex; flex-direction:column; padding:16px clamp(20px,2.4vw,28px) 72px;">
+            <div style="font-size:11px; line-height:1.4; font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:#6E6C63;">Tink escribe</div>
+            <p style="margin:8px 0 0; min-height:4.05em; font-size:clamp(19px,2vw,24px); line-height:1.35; letter-spacing:-.01em; text-wrap:pretty;"><span id="demo-texte">Ya voy para allá. ¿Quieres que compre pan en el camino?</span><span id="demo-curseur" style="display:inline-block; width:1.5px; height:1.15em; margin-left:1px; vertical-align:-.2em; background:#1B1A16;"></span></p>
+            <div style="margin-top:10px; min-height:2.8em; display:flex; align-items:flex-start; gap:8px; font-size:14px; line-height:1.4; font-weight:500; opacity:1; transition:opacity .16s linear;" id="demo-gain"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" style="flex:none; margin-top:2px; display:block; fill:none; stroke:#1B1A16; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round;"><path d="M3.5 8.5l3 3 6-7"></path></svg><span id="demo-gain-texte" style="text-wrap:pretty;">Dicho como salió. Escrito con puntuación, sin los «eh».</span></div>
           </div>
-          <div id="demo-badge" aria-hidden="true" style="position:absolute; left:0; right:0; bottom:66px; height:40px; pointer-events:none;"></div>
+          <div id="demo-badge" aria-hidden="true" style="position:absolute; left:0; right:0; bottom:20px; height:40px; pointer-events:none;"></div>
           
-            <div class="sans-js-seulement" aria-hidden="true" style="position:absolute; left:0; right:0; bottom:66px; display:flex; justify-content:center;">
+            <div class="sans-js-seulement" aria-hidden="true" style="position:absolute; left:0; right:0; bottom:20px; display:flex; justify-content:center;">
               <div style="display:flex; align-items:center; height:40px; padding:0 16px 0 12px; border-radius:20px; background:#1B1A16; box-shadow:inset 0 0 0 1px rgba(251,249,242,.14), 0 6px 24px rgba(27,26,22,.3); font-size:13px; line-height:1; font-weight:500; color:#FBF9F2; white-space:nowrap;">
-                <svg viewBox="0 0 16 16" width="16" height="16" style="display:block; flex:none; margin-right:8px;"><circle cx="8" cy="8" r="5.75" style="fill:#F4641D;"></circle></svg>
-                <span>Habla</span>
-                <span style="display:flex; align-items:center; gap:3px; height:20px; margin-left:10px;"><span style="width:2px; height:6px; border-radius:1px; background:#F4641D;"></span><span style="width:2px; height:11px; border-radius:1px; background:#F4641D;"></span><span style="width:2px; height:16px; border-radius:1px; background:#F4641D;"></span><span style="width:2px; height:20px; border-radius:1px; background:#F4641D;"></span><span style="width:2px; height:14px; border-radius:1px; background:#F4641D;"></span><span style="width:2px; height:18px; border-radius:1px; background:#F4641D;"></span><span style="width:2px; height:9px; border-radius:1px; background:#F4641D;"></span><span style="width:2px; height:12px; border-radius:1px; background:#F4641D;"></span><span style="width:2px; height:5px; border-radius:1px; background:#F4641D;"></span></span>
-                <span style="margin-left:10px; font-size:12px; font-weight:400; color:#B2B0A5;">0:04</span>
+                <svg viewBox="0 0 16 16" width="16" height="16" style="display:block; flex:none; margin-right:8px; fill:none; stroke:#FBF9F2; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round;"><path d="M3.5 8.5l3 3 6-7"></path></svg>
+                <span>Pegado</span>
               </div>
             </div>
           
@@ -242,9 +225,24 @@ html:not(.sans-js) .sans-js-seulement{display:none !important}
             </div>
           </div>
 
-          <p class="sans-js-seulement" style="margin:0; font-size:14px; color:#5E5C54;">El indicador de Tink, en la parte inferior de la pantalla, durante un dictado.</p>
+          <p class="sans-js-seulement" style="margin:0; font-size:14px; color:#5E5C54;">El indicador de Tink, justo después de pegar tu texto.</p>
         
       </div>
+
+        <div class="sur-tactile" style="flex:1 1 100%; min-width:0; display:flex; flex-direction:column; align-items:flex-start;">
+          <div style="align-self:stretch; max-width:532px; box-sizing:border-box; background:#FBF9F2; border-radius:16px; padding:20px; display:flex; flex-direction:column; align-items:flex-start;">
+            <div style="text-wrap:pretty;">Para instalar Tink, abre esta dirección en tu Mac:</div>
+            <div style="margin-top:6px; font-size:34px; line-height:1.1; font-weight:500; letter-spacing:-.03em; -webkit-user-select:all; user-select:all;">tink.here/es</div>
+            
+              <div id="partage" hidden style="margin-top:18px; padding-top:16px; align-self:stretch; box-shadow:0 -1px 0 #DAD8CE; display:flex; flex-direction:column; align-items:flex-start; gap:10px;">
+                <button class="e4 e5" type="button" id="partage-bouton" style="appearance:none; margin:0; display:inline-flex; align-items:center; height:48px; padding:0 22px; border-radius:24px; border:1.5px solid #1B1A16; background:transparent; color:#1B1A16; font:inherit; font-size:16px; line-height:1; font-weight:500; cursor:pointer;"></button>
+                <div id="partage-texte" role="status" style="font-size:15px; color:#6E6C63; text-wrap:pretty;"></div>
+              </div>
+            
+          </div>
+          <p style="margin:18px 0 0; max-width:31em; font-size:14px; color:#5E5C54; text-wrap:pretty;">Para Mac con chip de Apple (M1 o posterior), con macOS 13 Ventura o posterior. No para Mac con Intel. <a class="e1" href="#requirements" style="color:#1B1A16; text-underline-offset:3px; white-space:nowrap;">Comprobar mi Mac</a></p>
+        </div>
+      
     </div>
   </section>
 
@@ -441,7 +439,7 @@ html:not(.sans-js) .sans-js-seulement{display:none !important}
           </div>
           <div style="padding-top:16px; border-top:1px solid rgba(251,249,242,.22);">
             <div style="font-weight:500;">Lo que pasa por internet</div>
-            <div style="font-size:15px; color:#B2B0A5; text-wrap:pretty;">Una sola cosa: el modelo de voz, que Tink descarga la primera vez que se abre. Si se corta la conexión, la descarga continúa donde se quedó. Nada más sale de tu Mac.</div>
+            <div style="font-size:15px; color:#B2B0A5; text-wrap:pretty;">Una sola cosa: la IA de Tink, su modelo de voz, que Tink descarga la primera vez que se abre. Si se corta la conexión, la descarga continúa donde se quedó. Nada más sale de tu Mac.</div>
           </div>
         </div>
       </div>
