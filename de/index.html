@@ -34,10 +34,18 @@
 <link rel="icon" href="/tink-icon-small.svg" type="image/svg+xml">
 <script>document.documentElement.classList.remove('sans-js')</script>
 <script>
-/* Download: the buttons point to /Tink.dmg, served by this site and not counted. On a click, the button goes to this page's GitHub Release instead (data-dmg), which counts the download. Robots follow links without clicking: they are not counted. */
+/* Download: the buttons point to /Tink.dmg, served by this site and not counted. On a click, a Mac goes to this page's GitHub Release instead (data-dmg: the disk image in this page's language), which counts the download. A phone or tablet stays on /Tink.dmg, because iOS and Android hand github.com links to the GitHub app; the click is counted by a background request to the same Release, cut as soon as GitHub answers. Robots follow links without clicking: they are not counted. */
 document.addEventListener('click', function (e) {
   var a = e.target && e.target.closest ? e.target.closest('a[data-dmg]') : null;
-  if (a) a.href = a.getAttribute('data-dmg');
+  if (!a) return;
+  var url = a.getAttribute('data-dmg'), n = navigator;
+  var phone = /iPhone|iPad|iPod|Android/.test(n.userAgent || '') || (n.platform === 'MacIntel' && n.maxTouchPoints > 1);
+  if (!phone) { a.href = url; return; }
+  try {
+    var c = window.AbortController ? new AbortController() : null;
+    fetch(url, { mode: 'no-cors', credentials: 'omit', cache: 'no-store', signal: c ? c.signal : undefined })
+      .then(function () { if (c) c.abort(); }, function () {});
+  } catch (err) {}
 }, true);
 </script>
 <style>
