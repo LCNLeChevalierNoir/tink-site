@@ -26,11 +26,11 @@
 <link rel="icon" href="/tink-icon-small.svg" type="image/svg+xml">
 <script>document.documentElement.classList.remove('sans-js')</script>
 <script>
-/* Android: the phone panel, even with a mouse (class cas-android). Other computers, Windows and Linux included, see the button (the user's choice). Read here, inline, before the first paint; neither kept nor sent. */
-(function (d, n) {
-  var s = (n.userAgentData && n.userAgentData.platform) || n.userAgent || '';
-  if (/Android/i.test(s)) d.classList.add('cas-android');
-})(document.documentElement, navigator);
+/* Download: the buttons point to /Tink.dmg, served by this site and not counted. On a click, the button goes to this page's GitHub Release instead (data-dmg), which counts the download. Robots follow links without clicking: they are not counted. */
+document.addEventListener('click', function (e) {
+  var a = e.target && e.target.closest ? e.target.closest('a[data-dmg]') : null;
+  if (a) a.href = a.getAttribute('data-dmg');
+}, true);
 </script>
 <style>
 html{-webkit-text-size-adjust:100%;scroll-padding-top:68px}
@@ -50,11 +50,6 @@ details[open]>summary [data-tete="ouvrir"],details:not([open])>summary [data-tet
 }
 @media (min-width:360px){[data-tete="signe"]{display:none!important}
 }
-/* Qui voit quoi : bouton (.sur-mac) ou encart téléphone (.sur-tactile).
-   Écran tactile ou cas-android : encart téléphone ; sinon le bouton. */
-@media (hover: none) and (pointer: coarse){.sur-mac{display:none !important}}
-@media not all and (hover: none) and (pointer: coarse){html:not(.cas-android) .sur-tactile{display:none !important}}
-html.cas-android .sur-mac{display:none !important}
 /* Sans JavaScript : l'état écrit dans la page ; le script retire la classe sans-js en démarrant. */
 .sans-js .avec-js{display:none !important}
 html:not(.sans-js) .sans-js-seulement{display:none !important}
@@ -65,7 +60,6 @@ html:not(.sans-js) .sans-js-seulement{display:none !important}
 .e4:focus-visible{outline:2px solid #1B1A16 !important;outline-offset:3px !important}
 .e5:active{transform:translateY(1px) !important}
 .e6::before{content:'' !important;position:absolute !important;left:0 !important;right:0 !important;top:-3px !important;bottom:-3px !important}
-.e7::before{content:'' !important;position:absolute !important;left:0 !important;right:0 !important;top:-4.5px !important;bottom:-4.5px !important}
 @media (prefers-reduced-motion: reduce){*{transition:none !important}}
 </style>
 </head>
@@ -94,18 +88,7 @@ html:not(.sans-js) .sans-js-seulement{display:none !important}
     data-badge-listening="Go ahead"
     data-badge-writing="Writing…"
     data-badge-pasted="Pasted"
-    data-badge-silence="Didn’t hear anything"
-    data-partage-titre="Tink: AI dictation for Mac"
-    data-partage-url="https://tink.here/i/en/"
-    data-partager="Share the link"
-    data-partager-aide="From an iPhone, AirDrop opens the page on your Mac."
-    data-partager-aide-android="Message the link to yourself, then open it on your Mac."
-    data-partager-ok="Link shared. Open it on your Mac."
-    data-partager-echec="Sharing didn’t work. On your Mac, type tink.here."
-    data-copier="Copy the link"
-    data-copier-aide="Paste it into a message or a note so you can find it on your Mac."
-    data-copier-ok="Link copied. Paste it into a message or a note so you can find it on your Mac."
-    data-copier-echec="Copying didn’t work. On your Mac, type tink.here."></div>
+    data-badge-silence="Didn’t hear anything"></div>
 
   <header style="position:fixed; z-index:10; left:0; right:0; top:0; padding:0 clamp(20px,5vw,48px); background:#EBE9E2; box-shadow:0 1px 0 #C9C7BC;">
     <div style="position:relative; max-width:1120px; margin:0 auto; height:56px; display:flex; align-items:center;">
@@ -137,18 +120,7 @@ html:not(.sans-js) .sans-js-seulement{display:none !important}
         </details>
       </nav>
       
-        <a class="e3 e4 e5 e6 sur-mac" href="https://github.com/LCNLeChevalierNoir/tink-site/releases/download/v20-instagram-en/Tink.dmg" download="Tink.dmg" aria-label="Download Tink" title="Tink.dmg · under 10 MB" style="position:relative; flex:none; box-sizing:border-box; margin-left:8px; display:inline-flex; align-items:center; justify-content:center; height:38px; padding:0 16px; border-radius:19px; background:#1B1A16; color:#FBF9F2; font-size:14px; line-height:1; font-weight:500; text-decoration:none; white-space:nowrap; transition:box-shadow .12s linear;"><span data-tete="mot">Download Tink</span><svg data-tete="signe" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" style="display:block; flex:none; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round;"><path d="M8 2.5v8.5"></path><path d="M4.25 7.5L8 11.25l3.75-3.75"></path><path d="M3.5 13.75h9"></path></svg></a>
-
-        <div data-tink-partage="tete" id="tete-partage" class="sur-tactile" hidden style="flex:none; margin-left:8px; display:flex;">
-          <button class="e4 e5 e7" type="button" id="tete-partage-bouton" style="position:relative; appearance:none; box-sizing:border-box; margin:0; display:inline-flex; align-items:center; justify-content:center; height:38px; padding:0 14px; border-radius:19px; border:1.5px solid #1B1A16; background:transparent; color:#1B1A16; font:inherit; font-size:14px; line-height:1; font-weight:500; white-space:nowrap; cursor:pointer;">
-            <span data-tete="mot" id="tete-partage-mot"></span>
-            <svg data-tete="signe" data-mode="feuille" hidden viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" style="display:block; flex:none; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round;"><path d="M8 9.75V2.5"></path><path d="M5 5.25L8 2.25l3 3"></path><path d="M3.5 8.25v4.25a1 1 0 0 0 1 1h7a1 1 0 0 0 1-1V8.25"></path></svg>
-            <svg data-tete="signe" data-mode="copie" hidden viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" style="display:block; flex:none; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round;"><rect x="5.75" y="5.75" width="8" height="8" rx="1.5"></rect><path d="M10.25 5.75V2.75a1 1 0 0 0-1-1h-6.5a1 1 0 0 0-1 1v6.5a1 1 0 0 0 1 1h3"></path></svg>
-          </button>
-          <div id="tete-annonce" role="status" style="position:absolute; right:0; top:calc(100% + 6px); max-width:min(320px,100%);">
-            <div id="tete-bulle" hidden style="box-sizing:border-box; padding:12px 16px; border-radius:12px; background:#FBF9F2; box-shadow:0 0 0 1px rgba(27,26,22,.16), 0 10px 28px rgba(27,26,22,.14); font-size:15px; line-height:1.4; text-wrap:pretty;"></div>
-          </div>
-        </div>
+        <a class="e3 e4 e5 e6" href="/Tink.dmg" data-dmg="https://github.com/LCNLeChevalierNoir/tink-site/releases/download/v20-instagram-en/Tink.dmg" download="Tink.dmg" aria-label="Download Tink" title="Tink.dmg · under 10 MB" style="position:relative; flex:none; box-sizing:border-box; margin-left:8px; display:inline-flex; align-items:center; justify-content:center; height:38px; padding:0 16px; border-radius:19px; background:#1B1A16; color:#FBF9F2; font-size:14px; line-height:1; font-weight:500; text-decoration:none; white-space:nowrap; transition:box-shadow .12s linear;"><span data-tete="mot">Download Tink</span><svg data-tete="signe" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" style="display:block; flex:none; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round;"><path d="M8 2.5v8.5"></path><path d="M4.25 7.5L8 11.25l3.75-3.75"></path><path d="M3.5 13.75h9"></path></svg></a>
       <nav data-tete="etroit" aria-label="On this page" style="flex:none; margin-right:-15px;">
         <details data-tink-menu="page" name="tink-tete">
           <summary class="e1" aria-label="Menu" style="list-style:none; display:block; border-radius:8px; cursor:pointer; -webkit-user-select:none; user-select:none;">
@@ -174,9 +146,9 @@ html:not(.sans-js) .sans-js-seulement{display:none !important}
         <p style="margin:clamp(18px,2.2vw,24px) 0 0; max-width:29em; font-size:clamp(17px,1.6vw,19px); text-wrap:pretty;">Talk the way you think, nearly 4 times faster than typing. The AI runs on your Mac: your voice never leaves it.</p>
         <p style="margin:14px 0 0; font-size:clamp(17px,1.6vw,19px); font-weight:500; text-wrap:pretty;">Free. No account, no sign-up.</p>
         
-          <div class="sur-mac" style="align-self:stretch; display:flex; flex-direction:column; align-items:flex-start;">
+          <div style="align-self:stretch; display:flex; flex-direction:column; align-items:flex-start;">
             <div style="margin-top:24px; display:flex; flex-wrap:wrap; align-items:center; gap:12px 18px;">
-              <a class="e3 e4 e5" href="https://github.com/LCNLeChevalierNoir/tink-site/releases/download/v20-instagram-en/Tink.dmg" download="Tink.dmg" style="display:inline-flex; align-items:center; gap:10px; height:52px; padding:0 26px 0 22px; border-radius:26px; background:#1B1A16; color:#FBF9F2; font-size:16px; line-height:1; font-weight:500; text-decoration:none; transition:box-shadow .12s linear;"><svg viewBox="0 0 16 16" width="16" height="16" style="display:block; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round;"><path d="M8 2.5v8.5"></path><path d="M4.25 7.5L8 11.25l3.75-3.75"></path><path d="M3.5 13.75h9"></path></svg>Download Tink</a>
+              <a class="e3 e4 e5" href="/Tink.dmg" data-dmg="https://github.com/LCNLeChevalierNoir/tink-site/releases/download/v20-instagram-en/Tink.dmg" download="Tink.dmg" style="display:inline-flex; align-items:center; gap:10px; height:52px; padding:0 26px 0 22px; border-radius:26px; background:#1B1A16; color:#FBF9F2; font-size:16px; line-height:1; font-weight:500; text-decoration:none; transition:box-shadow .12s linear;"><svg viewBox="0 0 16 16" width="16" height="16" style="display:block; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round;"><path d="M8 2.5v8.5"></path><path d="M4.25 7.5L8 11.25l3.75-3.75"></path><path d="M3.5 13.75h9"></path></svg>Download Tink</a>
               <span style="font-size:14px; color:#5E5C54;">Tink.dmg · under 10 MB</span>
             </div>
             <p style="margin:18px 0 0; max-width:31em; font-size:14px; color:#5E5C54; text-wrap:pretty;">For Macs with Apple silicon (M1 or later) running macOS 13 Ventura or later. Not for Intel Macs. <a class="e1" href="#requirements" style="color:#1B1A16; text-underline-offset:3px; white-space:nowrap;">Check my Mac</a></p>
@@ -220,20 +192,6 @@ html:not(.sans-js) .sans-js-seulement{display:none !important}
           <p class="sans-js-seulement" style="margin:0; font-size:14px; color:#5E5C54;">Tink’s badge, right after your text is pasted.</p>
         
       </div>
-
-        <div class="sur-tactile" style="flex:1 1 100%; min-width:0; display:flex; flex-direction:column; align-items:flex-start;">
-          <div style="align-self:stretch; max-width:532px; box-sizing:border-box; background:#FBF9F2; border-radius:16px; padding:20px; display:flex; flex-direction:column; align-items:flex-start;">
-            <div style="text-wrap:pretty;">To install Tink, open this address on your Mac:</div>
-            <div style="margin-top:6px; font-size:34px; line-height:1.1; font-weight:500; letter-spacing:-.03em; -webkit-user-select:all; user-select:all;">tink.here</div>
-            
-              <div id="partage" hidden style="margin-top:18px; padding-top:16px; align-self:stretch; box-shadow:0 -1px 0 #DAD8CE; display:flex; flex-direction:column; align-items:flex-start; gap:10px;">
-                <button class="e4 e5" type="button" id="partage-bouton" style="appearance:none; margin:0; display:inline-flex; align-items:center; height:48px; padding:0 22px; border-radius:24px; border:1.5px solid #1B1A16; background:transparent; color:#1B1A16; font:inherit; font-size:16px; line-height:1; font-weight:500; cursor:pointer;"></button>
-                <div id="partage-texte" role="status" style="font-size:15px; color:#6E6C63; text-wrap:pretty;"></div>
-              </div>
-            
-          </div>
-          <p style="margin:18px 0 0; max-width:31em; font-size:14px; color:#5E5C54; text-wrap:pretty;">For Macs with Apple silicon (M1 or later) running macOS 13 Ventura or later. Not for Intel Macs. <a class="e1" href="#requirements" style="color:#1B1A16; text-underline-offset:3px; white-space:nowrap;">Check my Mac</a></p>
-        </div>
       
     </div>
   </section>
@@ -503,9 +461,7 @@ html:not(.sans-js) .sans-js-seulement{display:none !important}
             </div>
             <div style="flex:1 1 280px; min-width:0;">
               
-                <a class="e3 e4 e5 sur-mac" href="https://github.com/LCNLeChevalierNoir/tink-site/releases/download/v20-instagram-en/Tink.dmg" download="Tink.dmg" style="display:inline-flex; align-items:center; gap:10px; height:52px; padding:0 26px 0 22px; border-radius:26px; background:#1B1A16; color:#FBF9F2; font-size:16px; line-height:1; font-weight:500; text-decoration:none; transition:box-shadow .12s linear;"><svg viewBox="0 0 16 16" width="16" height="16" style="display:block; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round;"><path d="M8 2.5v8.5"></path><path d="M4.25 7.5L8 11.25l3.75-3.75"></path><path d="M3.5 13.75h9"></path></svg>Download Tink</a>
-
-                <div class="sur-tactile" style="font-size:15px; text-wrap:pretty;">This step happens on your Mac.</div>
+                <a class="e3 e4 e5" href="/Tink.dmg" data-dmg="https://github.com/LCNLeChevalierNoir/tink-site/releases/download/v20-instagram-en/Tink.dmg" download="Tink.dmg" style="display:inline-flex; align-items:center; gap:10px; height:52px; padding:0 26px 0 22px; border-radius:26px; background:#1B1A16; color:#FBF9F2; font-size:16px; line-height:1; font-weight:500; text-decoration:none; transition:box-shadow .12s linear;"><svg viewBox="0 0 16 16" width="16" height="16" style="display:block; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round;"><path d="M8 2.5v8.5"></path><path d="M4.25 7.5L8 11.25l3.75-3.75"></path><path d="M3.5 13.75h9"></path></svg>Download Tink</a>
               
             </div>
           </li>
@@ -589,6 +545,6 @@ html:not(.sans-js) .sans-js-seulement{display:none !important}
       
 <script src="/badge-engine.js" defer></script>
 <script src="/demo.js" defer></script>
-<script src="/partage.js" defer></script>
+<script src="/menus.js" defer></script>
 </body>
 </html>
