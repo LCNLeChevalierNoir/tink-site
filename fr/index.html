@@ -43,7 +43,7 @@ document.addEventListener('click', function (e) {
   if (!phone) { a.href = url; return; }
   try {
     var c = window.AbortController ? new AbortController() : null;
-    fetch(url, { mode: 'no-cors', credentials: 'omit', cache: 'no-store', signal: c ? c.signal : undefined })
+    fetch(url, { mode: 'no-cors', credentials: 'omit', cache: 'no-store', keepalive: true, signal: c ? c.signal : undefined })
       .then(function () { if (c) c.abort(); }, function () {});
   } catch (err) {}
 }, true);
