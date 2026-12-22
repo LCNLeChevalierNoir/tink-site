@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vie privée · Tink</title>
+<meta name="description" content="Ce que Tink garde, et ce qui passe par Internet, sur ton Mac et sur ton iPhone.">
+<link rel="canonical" href="https://tink.here/fr/privacy/">
+<link rel="alternate" hreflang="en" href="https://tink.here/privacy/">
+<link rel="alternate" hreflang="fr" href="https://tink.here/fr/privacy/">
+<link rel="alternate" hreflang="x-default" href="https://tink.here/privacy/">
+<link rel="icon" href="/tink-icon-small.svg" type="image/svg+xml">
+<style>
+html{-webkit-text-size-adjust:100%;scroll-padding-top:68px}
+body{margin:0;background:#EBE9E2}
+a{color:#1B1A16}
+a:hover{color:#5E5C54}
+/* En-tête (fiche : « En-tête », « Menu de langue », « Menu des onglets ») : menus <details>, onglets et libellés selon la largeur. */
+summary::-webkit-details-marker{display:none}
+summary:focus-visible,[data-tink-menu] a:focus-visible{outline:2px solid #1B1A16;outline-offset:-2px}
+details[open]>summary [data-tete="chevron"]{transform:rotate(180deg)}
+details[open]>summary [data-tete="ouvrir"],details:not([open])>summary [data-tete="fermer"]{display:none!important}
+@media (max-width:639px){[data-tete="large"]{display:none!important}
+}
+@media (min-width:640px){[data-tete="etroit"]{display:none!important}
+}
+@media (max-width:359px){[data-tete="mot"]{display:none!important}
+}
+@media (min-width:360px){[data-tete="signe"]{display:none!important}
+}
+/* Sans JavaScript : l'état écrit dans la page ; le script retire la classe sans-js en démarrant. */
+.sans-js .avec-js{display:none !important}
+html:not(.sans-js) .sans-js-seulement{display:none !important}
+[hidden]{display:none !important}
+.e1:hover{color:#5E5C54 !important}
+.e2:hover{background:#EBE9E2 !important;color:#1B1A16 !important}
+.e3:hover{box-shadow:0 0 0 4px rgba(27,26,22,.14) !important;color:#FBF9F2 !important}
+.e4:focus-visible{outline:2px solid #1B1A16 !important;outline-offset:3px !important}
+.e5:active{transform:translateY(1px) !important}
+.e6::before{content:'' !important;position:absolute !important;left:0 !important;right:0 !important;top:-3px !important;bottom:-3px !important}
+@media (prefers-reduced-motion: reduce){*{transition:none !important}}
+</style>
+</head>
+<body>
+<div style="padding-top:56px; font:400 17px/1.5 'Helvetica Neue',Helvetica,Arial,sans-serif; font-variant-numeric:tabular-nums; color:#1B1A16; -webkit-font-smoothing:antialiased;">
+  <header style="position:fixed; z-index:10; left:0; right:0; top:0; padding:0 clamp(20px,5vw,48px); background:#EBE9E2; box-shadow:0 1px 0 #C9C7BC;">
+    <div style="position:relative; max-width:1120px; margin:0 auto; height:56px; display:flex; align-items:center;">
+      <a class="e1" href="/fr/" aria-label="Accueil de Tink" style="flex:none; margin-right:auto; padding-right:8px; display:flex; align-items:center; gap:8px; font-size:19px; font-weight:500; letter-spacing:-.01em; color:#1B1A16; text-decoration:none;">
+        <img src="/tink-icon-1024.svg" alt="" width="32" height="32" style="display:block; margin-left:-3px; clip-path:inset(3.125px round 10px);">
+        <span>Tink</span>
+      </a>
+      <nav aria-label="Langue" style="flex:none;">
+        <details data-tink-menu="langue" name="tink-tete">
+          <summary class="e1" aria-label="Langue : Français" style="list-style:none; display:block; border-radius:8px; cursor:pointer; -webkit-user-select:none; user-select:none;">
+            <span style="display:flex; align-items:center; gap:5px; height:44px; padding:0 8px; font-size:13px; line-height:1; font-weight:500; letter-spacing:.06em;">
+              <span aria-hidden="true">FR</span>
+              <svg data-tete="chevron" viewBox="0 0 10 10" width="10" height="10" aria-hidden="true" style="display:block; flex:none; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round;"><path d="M2 3.75L5 6.75l3-3"></path></svg>
+            </span>
+          </summary>
+          <div style="position:absolute; right:0; top:calc(100% + 6px); box-sizing:border-box; min-width:192px; padding:6px; border-radius:12px; background:#FBF9F2; box-shadow:0 0 0 1px rgba(27,26,22,.16), 0 10px 28px rgba(27,26,22,.14); display:flex; flex-direction:column; font-size:15px; line-height:1.3;">
+            <a class="e2" href="/privacy/" lang="en" hreflang="en" style="display:flex; align-items:center; gap:10px; min-height:44px; padding:0 14px 0 12px; white-space:nowrap; border-radius:8px; color:#1B1A16; text-decoration:none;"><span aria-hidden="true" style="flex:none; width:16px;"></span><span>English</span></a>
+            <span lang="fr" aria-current="true" style="display:flex; align-items:center; gap:10px; min-height:44px; padding:0 14px 0 12px; white-space:nowrap; font-weight:500;"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" style="display:block; flex:none; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round;"><path d="M3.5 8.5l3 3 6-7"></path></svg><span>Français</span></span>
+          </div>
+        </details>
+      </nav>
+    </div>
+  </header>
+
+  <section style="background:#1B1A16; color:#FBF9F2; padding:0 clamp(20px,5vw,48px);">
+    <div style="max-width:1120px; margin:0 auto; padding:clamp(56px,8vw,112px) 0; display:flex; flex-wrap:wrap; gap:20px 32px;">
+      <div style="flex:0 0 200px; padding-top:14px; font-size:11px; line-height:1.4; font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:#B2B0A5; align-self:flex-start; display:flex; align-items:center; gap:8px; white-space:nowrap;"><span aria-hidden="true" style="flex:none; width:10px; height:10px; box-sizing:border-box; border-radius:5px; border:2px solid #F4641D;"></span><span>Vie privée</span></div>
+      <div style="flex:1 1 560px; min-width:0;">
+        <h1 style="margin:0 0 20px; font-size:clamp(34px,5vw,64px); line-height:1; font-weight:500; letter-spacing:-.03em; text-wrap:balance;">Ta voix reste chez toi.</h1>
+        <p style="margin:0 0 8px; max-width:640px; font-size:clamp(17px,1.6vw,19px); color:#DAD8CE; text-wrap:pretty;">Tink transforme ta voix en texte sur ton Mac, et sur ton iPhone dans la bêta. Cette page dit tout ce que Tink garde, et tout ce qui passe par Internet. Rien d’autre ne sort.</p>
+        <p style="margin:0 0 clamp(32px,4.4vw,56px); font-size:13px; color:#8E8C82;">Mise à jour le 22 décembre 2026.</p>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr)); gap:24px 32px;">
+          <div style="padding-top:16px; border-top:1px solid rgba(251,249,242,.22);">
+            <div style="font-weight:500;">Écrite sur ton appareil</div>
+            <div style="font-size:15px; color:#B2B0A5; text-wrap:pretty;">Tink écrit ce que tu dis sur ton Mac ou ton iPhone. Ta voix n’est jamais envoyée en ligne.</div>
+          </div>
+          <div style="padding-top:16px; border-top:1px solid rgba(251,249,242,.22);">
+            <div style="font-weight:500;">Le texte reste, le son s’en va</div>
+            <div style="font-size:15px; color:#B2B0A5; text-wrap:pretty;">Tink garde du texte, sur ton appareil : tes dernières dictées et tes listes de mots. Le son d’une dictée est effacé dès que le texte est écrit, ou quand Tink renonce à l’écrire.</div>
+          </div>
+          <div style="padding-top:16px; border-top:1px solid rgba(251,249,242,.22);">
+            <div style="font-weight:500;">Un seul téléchargement</div>
+            <div style="font-size:15px; color:#B2B0A5; text-wrap:pretty;">Le modèle vocal de Tink, téléchargé une fois depuis Hugging Face. C’est la seule chose que Tink va chercher sur Internet.</div>
+          </div>
+          <div style="padding-top:16px; border-top:1px solid rgba(251,249,242,.22);">
+            <div style="font-weight:500;">Ni compte, ni pistage</div>
+            <div style="font-size:15px; color:#B2B0A5; text-wrap:pretty;">Pas d’inscription, pas de pub, pas de statistiques. Tink ne mesure pas ton usage.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="mac" style="padding:0 clamp(20px,5vw,48px);">
+    <div style="max-width:1120px; margin:0 auto; padding:clamp(48px,7vw,96px) 0 0; display:flex; flex-wrap:wrap; gap:20px 32px;">
+      <div style="flex:0 0 200px; padding-top:10px; font-size:11px; line-height:1.4; font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:#5E5C54; align-self:flex-start; display:flex; align-items:center; gap:8px; white-space:nowrap;"><span aria-hidden="true" style="flex:none; width:10px; height:10px; box-sizing:border-box; border-radius:5px; border:2px solid #F4641D;"></span><span>Sur ton Mac</span></div>
+      <div style="flex:1 1 560px; min-width:0;">
+        <h2 style="margin:0 0 clamp(24px,3.2vw,40px); font-size:clamp(28px,3.6vw,44px); line-height:1.05; font-weight:500; letter-spacing:-.025em; text-wrap:balance;">Sur ton Mac</h2>
+        <div style="background:#FBF9F2; border-radius:12px; padding:6px 24px; overflow:hidden;">
+          <div style="display:flex; flex-wrap:wrap; gap:4px 24px; padding:18px 0;">
+            <div style="flex:0 0 200px; font-weight:500;">L’écriture</div>
+            <div style="flex:1 1 300px; min-width:0; font-size:15px; color:#4A4842; overflow-wrap:break-word;"><p style="margin:0px 0 0; text-wrap:pretty;">Tink transforme ta voix en texte avec une IA qui tourne sur ton Mac lui-même. Pendant qu’il écrit, le son reste en mémoire, et il n’est jamais enregistré sur le disque.</p><p style="margin:8px 0 0; text-wrap:pretty;">Si l’écriture échoue, Tink garde le son en mémoire et réessaie seul. Le son est effacé dès que le texte est écrit, à ta dictée suivante, ou quand le dernier essai échoue, quelques minutes plus tard.</p></div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:4px 24px; padding:18px 0; box-shadow:0 -1px 0 #DAD8CE;">
+            <div style="flex:0 0 200px; font-weight:500;">Ce que Tink garde</div>
+            <div style="flex:1 1 300px; min-width:0; font-size:15px; color:#4A4842; overflow-wrap:break-word;"><p style="margin:0px 0 0; text-wrap:pretty;">Le texte de tes 20 dernières dictées, au cas où un collage tomberait à côté, et ton Dictionnaire : mots à reconnaître et remplacements.</p><p style="margin:8px 0 0; text-wrap:pretty;">Ils restent dans le dossier de Tink sur ton Mac (~/Library/Application Support/Tink). Les réglages de Tink (~/Library/Preferences/local.tink.plist) gardent aussi les mots qu’il a appris ou que tu as refusés, et combien de fois tu dictes dans chaque langue. Le journal de Tink (~/Library/Logs/Tink.log) note ce qui s’est passé, jamais ce que tu as dit.</p></div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:4px 24px; padding:18px 0; box-shadow:0 -1px 0 #DAD8CE;">
+            <div style="flex:0 0 200px; font-weight:500;">Ce que Tink relit</div>
+            <div style="flex:1 1 300px; min-width:0; font-size:15px; color:#4A4842; overflow-wrap:break-word;"><p style="margin:0px 0 0; text-wrap:pretty;">Pour apprendre tes corrections, Tink relit le champ de texte où il vient de coller. Il le fait sur ton Mac, par l’Accessibilité de macOS, jusqu’à ce que le texte en parte, 2 minutes au plus. Il ne garde pas ce texte, ne l’envoie pas et ne l’écrit dans aucun journal. Il ne lit jamais les champs de mot de passe. « Apprendre de mes corrections », dans le Dictionnaire, l’éteint.</p></div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:4px 24px; padding:18px 0; box-shadow:0 -1px 0 #DAD8CE;">
+            <div style="flex:0 0 200px; font-weight:500;">Ce qui passe par Internet</div>
+            <div style="flex:1 1 300px; min-width:0; font-size:15px; color:#4A4842; overflow-wrap:break-word;"><p style="margin:0px 0 0; text-wrap:pretty;">Une seule chose : le modèle vocal de Tink (1,6 ou 3,1 Go), téléchargé depuis Hugging Face au premier lancement. Hugging Face voit ton adresse IP, comme tout site d’où l’on télécharge. Tink ne cherche pas de mise à jour et n’envoie rien d’autre.</p></div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:4px 24px; padding:18px 0; box-shadow:0 -1px 0 #DAD8CE;">
+            <div style="flex:0 0 200px; font-weight:500;">Avant que le modèle soit là</div>
+            <div style="flex:1 1 300px; min-width:0; font-size:15px; color:#4A4842; overflow-wrap:break-word;"><p style="margin:0px 0 0; text-wrap:pretty;">Pendant le téléchargement du modèle vocal, la touche 🌐 allume à la place la dictée déjà présente : celle de Claude dans l’app Claude, celle de macOS ailleurs. Elles suivent les règles d’Anthropic et d’Apple, pas celles de Tink.</p></div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:4px 24px; padding:18px 0; box-shadow:0 -1px 0 #DAD8CE;">
+            <div style="flex:0 0 200px; font-weight:500;">Tout effacer</div>
+            <div style="flex:1 1 300px; min-width:0; font-size:15px; color:#4A4842; overflow-wrap:break-word;"><p style="margin:0px 0 0; text-wrap:pretty;">Mets Tink à la corbeille depuis Applications, puis efface son dossier dans ~/Library/Application Support, ses réglages (~/Library/Preferences/local.tink.plist), son journal (~/Library/Logs/Tink.log) et le fichier qui l’ouvre à l’ouverture de session (~/Library/LaunchAgents/local.tink.plist).</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="iphone" style="padding:0 clamp(20px,5vw,48px);">
+    <div style="max-width:1120px; margin:0 auto; padding:clamp(48px,7vw,96px) 0 0; display:flex; flex-wrap:wrap; gap:20px 32px;">
+      <div style="flex:0 0 200px; padding-top:10px; font-size:11px; line-height:1.4; font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:#5E5C54; align-self:flex-start; display:flex; align-items:center; gap:8px; white-space:nowrap;"><span aria-hidden="true" style="flex:none; width:10px; height:10px; box-sizing:border-box; border-radius:5px; border:2px solid #F4641D;"></span><span>Sur ton iPhone</span></div>
+      <div style="flex:1 1 560px; min-width:0;">
+        <h2 style="margin:0 0 clamp(24px,3.2vw,40px); font-size:clamp(28px,3.6vw,44px); line-height:1.05; font-weight:500; letter-spacing:-.025em; text-wrap:balance;">Sur ton iPhone, dans la bêta</h2>
+        <p style="margin:-8px 0 24px; max-width:640px; font-size:17px; color:#4A4842; text-wrap:pretty;">Tink pour iPhone est en bêta, par TestFlight, l’app d’Apple pour essayer des apps. Il marche de la même façon, à quelques différences près.</p>
+        <div style="background:#FBF9F2; border-radius:12px; padding:6px 24px; overflow:hidden;">
+          <div style="display:flex; flex-wrap:wrap; gap:4px 24px; padding:18px 0;">
+            <div style="flex:0 0 200px; font-weight:500;">L’écriture</div>
+            <div style="flex:1 1 300px; min-width:0; font-size:15px; color:#4A4842; overflow-wrap:break-word;"><p style="margin:0px 0 0; text-wrap:pretty;">Le clavier Tink enregistre, et l’app Tink écrit, avec une IA qui tourne sur ton iPhone. Ta voix n’est jamais envoyée en ligne.</p></div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:4px 24px; padding:18px 0; box-shadow:0 -1px 0 #DAD8CE;">
+            <div style="flex:0 0 200px; font-weight:500;">Le son</div>
+            <div style="flex:1 1 300px; min-width:0; font-size:15px; color:#4A4842; overflow-wrap:break-word;"><p style="margin:0px 0 0; text-wrap:pretty;">Le clavier passe le son de chaque dictée à l’app Tink par un fichier sur ton iPhone, dans l’espace de Tink. Il est effacé dès que le texte est écrit.</p><p style="margin:8px 0 0; text-wrap:pretty;">Si Tink n’a pas pu l’écrire, le son reste une heure au plus, pour « Réessayer ». Si le modèle vocal n’est pas encore prêt, il attend qu’il le soit. Le texte écrit attend le clavier une heure au plus.</p></div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:4px 24px; padding:18px 0; box-shadow:0 -1px 0 #DAD8CE;">
+            <div style="flex:0 0 200px; font-weight:500;">L’accès complet</div>
+            <div style="flex:1 1 300px; min-width:0; font-size:15px; color:#4A4842; overflow-wrap:break-word;"><p style="margin:0px 0 0; text-wrap:pretty;">iOS te demande d’autoriser l’accès complet pour le clavier, et prévient qu’un clavier peut alors transmettre ce que tu tapes. Celui de Tink n’a pas de lettres : tu n’y tapes rien. Il regarde le texte juste avant le curseur seulement pour savoir s’il faut une espace, et pour effacer mot par mot quand tu tiens la touche d’effacement. Il n’envoie rien sur Internet.</p></div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:4px 24px; padding:18px 0; box-shadow:0 -1px 0 #DAD8CE;">
+            <div style="flex:0 0 200px; font-weight:500;">Ce qui passe par Internet</div>
+            <div style="flex:1 1 300px; min-width:0; font-size:15px; color:#4A4842; overflow-wrap:break-word;"><p style="margin:0px 0 0; text-wrap:pretty;">Seulement le modèle vocal (environ 1,6 Go), téléchargé une fois depuis Hugging Face, en Wi-Fi. Hugging Face voit ton adresse IP.</p></div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:4px 24px; padding:18px 0; box-shadow:0 -1px 0 #DAD8CE;">
+            <div style="flex:0 0 200px; font-weight:500;">TestFlight</div>
+            <div style="flex:1 1 300px; min-width:0; font-size:15px; color:#4A4842; overflow-wrap:break-word;"><p style="margin:0px 0 0; text-wrap:pretty;">Apple recueille les rapports de plantage et l’usage (installations, sessions, plantages, modèle d’iPhone, version d’iOS, langue) et nous les transmet. TestFlight ne permet pas de le couper. Si tu envoies un retour, avec ou sans capture d’écran, il nous arrive aussi. Si tu es entré par le lien public, Apple ne nous montre ni ton nom ni ton adresse e-mail.</p><p style="margin:8px 0 0; text-wrap:pretty;">Apple l’explique sur sa page <a href="https://www.apple.com/legal/privacy/data/fr/test-flight/" style="color:inherit; text-underline-offset:2px;">TestFlight et confidentialité</a>.</p></div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:4px 24px; padding:18px 0; box-shadow:0 -1px 0 #DAD8CE;">
+            <div style="flex:0 0 200px; font-weight:500;">Tout effacer</div>
+            <div style="flex:1 1 300px; min-width:0; font-size:15px; color:#4A4842; overflow-wrap:break-word;"><p style="margin:0px 0 0; text-wrap:pretty;">Supprime l’app Tink : tout ce qu’elle gardait part avec elle.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="site" style="padding:0 clamp(20px,5vw,48px);">
+    <div style="max-width:1120px; margin:0 auto; padding:clamp(48px,7vw,96px) 0 0; display:flex; flex-wrap:wrap; gap:20px 32px;">
+      <div style="flex:0 0 200px; padding-top:10px; font-size:11px; line-height:1.4; font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:#5E5C54; align-self:flex-start; display:flex; align-items:center; gap:8px; white-space:nowrap;"><span aria-hidden="true" style="flex:none; width:10px; height:10px; box-sizing:border-box; border-radius:5px; border:2px solid #F4641D;"></span><span>Ce site</span></div>
+      <div style="flex:1 1 560px; min-width:0;">
+        <h2 style="margin:0 0 clamp(24px,3.2vw,40px); font-size:clamp(28px,3.6vw,44px); line-height:1.05; font-weight:500; letter-spacing:-.025em; text-wrap:balance;">Ce site</h2>
+        <div style="background:#FBF9F2; border-radius:12px; padding:6px 24px; overflow:hidden;">
+          <div style="display:flex; flex-wrap:wrap; gap:4px 24px; padding:18px 0;">
+            <div style="flex:0 0 200px; font-weight:500;">tink.here</div>
+            <div style="flex:1 1 300px; min-width:0; font-size:15px; color:#4A4842; overflow-wrap:break-word;"><p style="margin:0px 0 0; text-wrap:pretty;">Le site est hébergé par GitHub Pages. Il ne pose aucun cookie et ne charge rien d’un autre site : ni police, ni script, ni statistiques. GitHub voit ton adresse IP, comme tout hébergeur.</p></div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:4px 24px; padding:18px 0; box-shadow:0 -1px 0 #DAD8CE;">
+            <div style="flex:0 0 200px; font-weight:500;">Les téléchargements</div>
+            <div style="flex:1 1 300px; min-width:0; font-size:15px; color:#4A4842; overflow-wrap:break-word;"><p style="margin:0px 0 0; text-wrap:pretty;">Le fichier vient de GitHub, qui compte combien de fois chaque fichier est téléchargé. Nous ne voyons que ce nombre.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="questions" style="padding:0 clamp(20px,5vw,48px);">
+    <div style="max-width:1120px; margin:0 auto; padding:clamp(48px,7vw,96px) 0; display:flex; flex-wrap:wrap; gap:20px 32px;">
+      <div style="flex:0 0 200px; padding-top:10px; font-size:11px; line-height:1.4; font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:#5E5C54; align-self:flex-start; display:flex; align-items:center; gap:8px; white-space:nowrap;"><span aria-hidden="true" style="flex:none; width:10px; height:10px; box-sizing:border-box; border-radius:5px; border:2px solid #F4641D;"></span><span>Questions</span></div>
+      <div style="flex:1 1 560px; min-width:0;">
+        <h2 style="margin:0 0 16px; font-size:clamp(28px,3.6vw,44px); line-height:1.05; font-weight:500; letter-spacing:-.025em; text-wrap:balance;">Une question ?</h2>
+        <p style="margin:0; max-width:640px; text-wrap:pretty;">Écris à <a href="mailto:hello@tink.here" style="color:inherit; text-underline-offset:2px;">hello@tink.here</a>. Si cette page change, la date en haut change avec elle.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer style="padding:0 clamp(20px,5vw,48px);">
+    <div style="max-width:1120px; margin:0 auto; padding:28px 0 44px; border-top:1px solid #C9C7BC; display:flex; flex-wrap:wrap; gap:12px 32px; font-size:13px; color:#5E5C54;">
+      <div style="flex:0 0 200px; display:flex; align-items:center; gap:6px; align-self:flex-start; font-size:15px; font-weight:500; color:#1B1A16;">
+        <img src="/tink-icon-1024.svg" alt="" width="24" height="24" style="display:block; margin-left:-2px; clip-path:inset(2.34375px round 7.5px);">
+        <span>Tink</span>
+      </div>
+      <div style="flex:1 1 560px; min-width:0; display:flex; flex-direction:column; gap:4px;">
+        <p style="margin:0; text-wrap:pretty;">Cette page ne charge rien d’un autre site : ni police, ni script, ni statistiques.</p>
+        <p style="margin:0; text-wrap:pretty;">Tink est un logiciel indépendant. Mac, macOS, iPhone et AirDrop sont des marques d’Apple Inc.</p>
+      </div>
+    </div>
+  </footer>
+</div>
+<script src="/menus.js" defer></script>
+</body>
+</html>
